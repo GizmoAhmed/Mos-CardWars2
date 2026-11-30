@@ -7,7 +7,7 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "ChanceToEarnDoubleAbilityCost_Creature",
-    menuName = "Abilities/Creature/ChanceToEarnDoubleAbilityCost_Creature")]
+    menuName = "Abilities/Creature/Money/ChanceToEarnDoubleAbilityCost_Creature")]
 public class ChanceToEarnDoubleAbilityCost_Creature : ActiveAbilitySO
 {
     [Tooltip("Chance to get return")] [Range(1, 100)]
@@ -25,12 +25,12 @@ public class ChanceToEarnDoubleAbilityCost_Creature : ActiveAbilitySO
 
             player.shards += (cost * 2);
             
-            Debug.Log($"<color=yellow>{this} on {thisCard.name}</color> just <color=green>Hit</color>, doubling return...");
+            // Debug.Log($"<color=yellow>{this} on {thisCard.name}</color> just <color=green>Hit</color>, doubling return...");
         }
-        else
+        /*else
         {
             Debug.Log($"<color=yellow>{this} on {thisCard.name}</color> just <color=red>missed</color>, no return...");
-        }
+        }*/
 
         // AnimateAbilityExecute(thisCard);
     }

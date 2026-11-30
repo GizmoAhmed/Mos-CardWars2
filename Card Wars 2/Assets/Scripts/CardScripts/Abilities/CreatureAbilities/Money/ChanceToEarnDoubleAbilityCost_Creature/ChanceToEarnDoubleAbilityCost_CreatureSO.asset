@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2ac9e29d287715469abe2fae5533553, type: 3}
   m_Name: ChanceToEarnDoubleAbilityCost_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: '{hitChance}% chance to earn double this creatures ability
+    cost'
   hitChance: 50

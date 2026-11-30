@@ -13020,6 +13020,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 52cfb4c7f4f9d224da1afa2fb82d8159, type: 2}
   - {fileID: 11400000, guid: 82e2d7e1dd343e04e935a7dd0f55ba98, type: 2}
   - {fileID: 11400000, guid: 8528d6de0d2627943b6d55477b21783c, type: 2}
+  - {fileID: 11400000, guid: 27acd225dbf2ed84b9cc1aa353c668c2, type: 2}
+  - {fileID: 11400000, guid: afba80b9e9426cb45859f51b22f862e9, type: 2}
+  - {fileID: 11400000, guid: cdb8021bb4dee4f45a0cc3032305a523, type: 2}
+  - {fileID: 11400000, guid: 13efd2519c570474fb7a9c201af44523, type: 2}
+  - {fileID: 11400000, guid: c99f1b42f39667a4685af9d8bf49b3ee, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0
