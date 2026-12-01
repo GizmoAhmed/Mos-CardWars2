@@ -12,7 +12,7 @@ using Tiles;
     menuName = "Abilities/Creature/Draw/ChanceToEarnFreeDrawOffering_Creature")]
 public class ChanceToEarnFreeDrawOffering_Creature : ActiveAbilitySO
 {
-    [Tooltip("Chance to get return")] [Range(1, 100)]
+    [Tooltip("Chance to get offering")] [Range(1, 100)]
     public int hitChance;
 
     public int offering;

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ChanceToEarnFreeDrawOffering_CreatureSO
   m_EditorClassIdentifier: 
   abilityDescription: '{hitChance}% chance to gain +{offering} free draw offering'
-  hitChance: 99
+  hitChance: 25
   offering: 1

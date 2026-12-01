@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ef8758580e40e4b8a8616c06aad487, type: 3}
   m_Name: ReduceSoul_RandomCardInYourHand_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: Reduce soul of a random card in your hand -{soulReduction}
   soulReduction: 1

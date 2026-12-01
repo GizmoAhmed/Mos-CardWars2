@@ -28,7 +28,6 @@ public class TradeDefenseForStrength_OnCreature_Spell : CastAbilitySO
         creatureStats.UpdateCreatureStrength(trade, buff:true, applyMult: true); // give str all the def
     }
     
-
     // only castable if creature has more than 1 defense to trade
     public override bool SpecificSpellPlacementConditions(Tile tile)
     {

@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62ec6a2296833047b1b1075e0363c7d, type: 3}
   m_Name: MatchDefenseOfAnAdjacentCreature_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: Match the defense of the creature directly to the {Side}
+  Side: 0

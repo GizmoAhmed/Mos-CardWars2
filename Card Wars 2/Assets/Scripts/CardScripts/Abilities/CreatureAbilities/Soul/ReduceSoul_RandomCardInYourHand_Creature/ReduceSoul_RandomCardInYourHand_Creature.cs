@@ -30,4 +30,24 @@ public class ReduceSoul_RandomCardInYourHand_Creature : ActiveAbilitySO
         // AnimateAbilityExecute(thisCard);
         // AnimateAbilityExecute(randomPicked.gameObject);
     }
+
+    public override bool ValidateAbility(GameObject thisCard)
+    {
+        if (!base.ValidateAbility(thisCard))
+        {
+            return false; // base checks fail
+        }
+        
+        PlayerCardTracker cardTracker = thisCard.Ext_GetOwningCardTracker();
+        
+        List<GameObject> hand = cardTracker.GetThisPlayerSoulCardsInHand();
+
+        if (hand.Count == 0)
+        {
+            FloatCustomText_FromValidationReject(thisCard, "No Soul Cards in hand");
+            return false;
+        }
+
+        return true;
+    }
 }

@@ -276,7 +276,7 @@ namespace Utilities.Editor
             // (refresh triggers recompile which triggers OnScriptsReloaded)
             EditorPrefs.SetString(PENDING_SO_CLASS, _previewClassName);
             EditorPrefs.SetString(PENDING_SO_PATH, $"{_previewPath}/{_previewAssetName}.asset");
-            
+
             Debug.Log($"<color=yellow>Recompiling... " +
                       $"SO will be created after compile.</color>");
 
@@ -323,6 +323,7 @@ namespace Utilities.Editor
             string baseClass = GetBaseClass();
             string menuPath = GetMenuPath();
             string executeBody = GetExecuteBody();
+            string validateMethod = GetValidateMethod();
 
             return $@"using AbilityEvents;
 using CardScripts.Abilities;
@@ -343,7 +344,7 @@ public class {_previewClassName} : {baseClass}
     public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)
     {{
         {executeBody}
-    }}
+    }} {validateMethod}
 }}";
         }
 
@@ -378,6 +379,24 @@ public class {_previewClassName} : {baseClass}
             Rect rect = EditorGUILayout.GetControlRect(false, 1);
             EditorGUI.DrawRect(rect, new Color(0.5f, 0.5f, 0.5f, 1));
             EditorGUILayout.Space(3);
+        }
+
+        private string GetValidateMethod()
+        {
+            // only active abilities have a ValidateAbility to override
+            if (_abilityType != AbilityType.Active) return "";
+
+            return @"
+
+            public override bool ValidateAbility(GameObject thisCard)
+            {
+                if (!base.ValidateAbility(thisCard))
+                {
+                    return false; // base checks fail
+                }
+
+                return true;
+            }";
         }
     }
 }
