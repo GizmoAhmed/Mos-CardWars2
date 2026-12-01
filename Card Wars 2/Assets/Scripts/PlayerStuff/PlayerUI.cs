@@ -37,11 +37,18 @@ namespace PlayerStuff
 
         private PlayerStats _stats;
         private PlayerAnimator _playerAnimator;
-
-        [Header("Opponent UI")] private GameObject _freeDrawsUIObj;
+        
         private const string FREE_DRAWS_PREFIX = "FREE DRAWS: ";
-        private GameObject _choicesTextObj;
-        private GameObject _offeringsTextObj;
+        private const string CAN_CHOOSE_FROM_FILL_IN = "CAN CHOOSE X FROM Y CARDS";
+        
+        [Header("This Player's Draw Stats UI")]
+        private TextMeshProUGUI _yourFreeDrawsObj;
+        private TextMeshProUGUI _canChooseFromObj;
+
+        [Header("Opponent Draw Stats UI")] 
+        private GameObject _oppsFreeDrawsUIObj;
+        private GameObject _oppsChoicesTextObj;
+        private GameObject _oppsOfferingsTextObj;
         private GameObject _oppUpgradeCostTextObj;
 
         public void Init(PlayerStats s)
@@ -79,11 +86,15 @@ namespace PlayerStuff
             _costText = SafeFind("CostText");
             _drain1 = SafeFind("Drain1");
             _drain2 = SafeFind("Drain2");
+            
+            // this players draw ui
+            _yourFreeDrawsObj = SafeFind("Your_FreeDraws").GetComponent<TextMeshProUGUI>();
+            _canChooseFromObj = SafeFind("You_CanChooseFrom").GetComponent<TextMeshProUGUI>();
 
             // opponents ui
-            _freeDrawsUIObj = SafeFind("_FreeDraws");
-            _offeringsTextObj = SafeFind("Y_Offerings");
-            _choicesTextObj = SafeFind("X_Choices");
+            _oppsFreeDrawsUIObj = SafeFind("_FreeDraws");
+            _oppsOfferingsTextObj = SafeFind("Y_Offerings");
+            _oppsChoicesTextObj = SafeFind("X_Choices");
             _oppUpgradeCostTextObj = SafeFind("OppUpgradeCost");
 
             _drawModalUI = FindObjectOfType<DrawButton>().drawModalObj;
@@ -164,7 +175,7 @@ namespace PlayerStuff
         {
             if (!isOwned) // opponent 
             {
-                _freeDrawsUIObj.GetComponent<TextMeshProUGUI>().text = FREE_DRAWS_PREFIX.ToUpper() + draws;
+                _oppsFreeDrawsUIObj.GetComponent<TextMeshProUGUI>().text = FREE_DRAWS_PREFIX.ToUpper() + draws;
             }
             else // you
             {
@@ -175,6 +186,8 @@ namespace PlayerStuff
                 }
 
                 _drawModalUI.GetComponent<DrawModal>().SetFreeDrawsLeft(draws);
+                
+                _yourFreeDrawsObj.text = FREE_DRAWS_PREFIX.ToUpper() + draws;
             }
         }
 
@@ -182,7 +195,7 @@ namespace PlayerStuff
         {
             if (!isOwned) // opponent
             {
-                _choicesTextObj.GetComponent<TextMeshProUGUI>().text = choice.ToString();
+                _oppsChoicesTextObj.GetComponent<TextMeshProUGUI>().text = choice.ToString();
             }
             else
             {
@@ -193,6 +206,8 @@ namespace PlayerStuff
                 }
 
                 _drawModalUI.GetComponent<DrawModal>().SetFreeChoice(choice);
+                
+                _canChooseFromObj.text = CAN_CHOOSE_FROM_FILL_IN.Replace("X", choice.ToString()).Replace("Y", _stats.freeCardsOffered.ToString());
             }
         }
 
@@ -200,7 +215,7 @@ namespace PlayerStuff
         {
             if (!isOwned) // opponent
             {
-                _offeringsTextObj.GetComponent<TextMeshProUGUI>().text = offer.ToString();
+                _oppsOfferingsTextObj.GetComponent<TextMeshProUGUI>().text = offer.ToString();
             }
             else
             {
@@ -211,6 +226,8 @@ namespace PlayerStuff
                 }
 
                 _drawModalUI.GetComponent<DrawModal>().SetFreeOffer(offer);
+                
+                _canChooseFromObj.text = CAN_CHOOSE_FROM_FILL_IN.Replace("X", _stats.freeCardPicks.ToString()).Replace("Y", offer.ToString());
             }
         }
 

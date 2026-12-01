@@ -1134,6 +1134,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH
+    BLAH BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH
+    BLAH  BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH
+    BLAH  BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH BLAH ABILITY BLAH BLAH
     BLAH '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c8d458fceb5004f4eb9b95801ff89b45, type: 2}
@@ -1161,7 +1164,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 6.65
+  m_fontSize: 3.8
   m_fontSizeBase: 6.7
   m_fontWeight: 400
   m_enableAutoSizing: 1
