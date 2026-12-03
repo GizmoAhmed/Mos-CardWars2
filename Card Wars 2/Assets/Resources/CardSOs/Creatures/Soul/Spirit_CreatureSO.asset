@@ -19,7 +19,7 @@ MonoBehaviour:
   burnReturn: 3
   ability: {fileID: 11400000, guid: 36885a813efaef64c8352a7e7beede10, type: 2}
   cardRarity: 1
-  abilityCost: 4
+  abilityCost: 3
   attack: 0
   defense: 5
   element: 2
