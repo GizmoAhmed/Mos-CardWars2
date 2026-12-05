@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3b606c765beadb42a09906fb39d7e94, type: 3}
+  m_Name: IfXFieldCardsBurnedThisTurn_DrawStrSpell_CreatureSO
+  m_EditorClassIdentifier: 
+  abilityDescription: If at least {minCardsBurned} cards burned from field this turn,
+    draw Hone
+  minCardsBurned: 3
+  strSpell: {fileID: 11400000, guid: 77c9825ae69059b45b636a78d78270c5, type: 2}

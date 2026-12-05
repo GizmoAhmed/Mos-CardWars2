@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: FortifyAllForEachOverSoulUsed_CreatureSO
   m_EditorClassIdentifier: 
   abilityDescription: Fortify All Your Creatures +{defBuffPerOverSoulUsed} for each
-    soul used more than you max
+    soul used more than your max
   defBuffPerOverSoulUsed: 3

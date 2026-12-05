@@ -13389,22 +13389,18 @@ MonoBehaviour:
   syncMode: 0
   syncInterval: 0
   debugDeck:
-  - {fileID: 11400000, guid: 9103be960578c464bb5163b67a1a1cb9, type: 2}
-  - {fileID: 11400000, guid: 9e493204c9f250947ae01614d19d9a95, type: 2}
-  - {fileID: 11400000, guid: 9b0ff52be297879469a381aa445128e0, type: 2}
-  - {fileID: 11400000, guid: 4a29eae40c5a9794a9760823a765f96c, type: 2}
-  - {fileID: 11400000, guid: 9ca264ec965bd1d4aa68d563cd888f3d, type: 2}
-  - {fileID: 11400000, guid: 74103ed5438175945a3ce0413bd14743, type: 2}
-  - {fileID: 11400000, guid: 27acd225dbf2ed84b9cc1aa353c668c2, type: 2}
-  - {fileID: 11400000, guid: 5c5c3f68d74939545877a3619bb7bd34, type: 2}
-  - {fileID: 11400000, guid: ac72aee6367168c439c399513b215c71, type: 2}
-  - {fileID: 11400000, guid: 9c61e976848277b4ba43f96be319557e, type: 2}
-  - {fileID: 11400000, guid: 8559f16a97f893f4384ab9f7e1ac05cf, type: 2}
-  - {fileID: 11400000, guid: 84ea038b44e0cf4499e61811d06078e4, type: 2}
-  - {fileID: 11400000, guid: 04f7de724f4dfc649b0ac71bc5abef2e, type: 2}
-  - {fileID: 11400000, guid: bd67f097bf776ff44baee0a04ab5cd20, type: 2}
-  - {fileID: 11400000, guid: 32d4d84214ace4e439d7a0d65f1d28af, type: 2}
-  - {fileID: 11400000, guid: 16db91d45bd285c44b909610f9359b5a, type: 2}
+  - {fileID: 11400000, guid: 4f95d3746051d4947a3af59493c3450a, type: 2}
+  - {fileID: 11400000, guid: 19d6b7c72f135b643afe4b12769fb486, type: 2}
+  - {fileID: 11400000, guid: 4eac58638f5adfb42abd55c4a3de5968, type: 2}
+  - {fileID: 11400000, guid: b219a1ad426ba37488d99279652f4123, type: 2}
+  - {fileID: 11400000, guid: ba9e4ef06007f9e4192c1aa3c21e23b0, type: 2}
+  - {fileID: 11400000, guid: 81e16ca940190cd43bb2028c5f8f012d, type: 2}
+  - {fileID: 11400000, guid: 9f69cc25b6a217c4ebecdef6a7596d84, type: 2}
+  - {fileID: 11400000, guid: 0f7e2fd70145b1c4c81a997373446d79, type: 2}
+  - {fileID: 11400000, guid: 77c9825ae69059b45b636a78d78270c5, type: 2}
+  - {fileID: 11400000, guid: 56443d9793e54a549a833690afc23d7c, type: 2}
+  - {fileID: 11400000, guid: ac3e286955711f64eb9f5969755a684f, type: 2}
+  - {fileID: 11400000, guid: 4d551bd3f8ee63d41ae4ca2a67cba843, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0

@@ -24,13 +24,18 @@ namespace PlayerStuff
 
         public int creatureActivationsThisTurn;
 
-        [Header("Temp Stats")] 
-        [Header("End Of Turn")]
-        [SyncVar] public int tempFreePicks_ResetOnSwapPhase;
+        [Header("Burn Tracking")]
+        public int fieldBurnsThisTurn;
+        public int handBurnsThisTurn;
+
+        [Header("Temp Stats")] [Header("End Of Turn")] [SyncVar]
+        public int tempFreePicks_ResetOnSwapPhase;
+
         [SyncVar] public int tempFreeOffering_ResetOnSwapPhase;
-        
-        [Header("When player hits ready")]
-        [SyncVar] public int tempFreePicks_ResetOnPlayerReady;
+
+        [Header("When player hits ready")] [SyncVar]
+        public int tempFreePicks_ResetOnPlayerReady;
+
         [SyncVar] public int tempFreeOffering_ResetOnPlayerReady;
 
         /// <summary>
@@ -84,12 +89,25 @@ namespace PlayerStuff
         public void Server_IncrementCreatureActivation(GameObject card)
         {
             creatureActivationsThisTurn++;
-            
+
             Debug.Log
             (
                 $"<color=cyan>IncrementCreatureActivation</color> on {card.name}: " +
                 $"Total floops this turn = {creatureActivationsThisTurn}"
             );
+        }
+
+        [Server]
+        public void Server_IncrementCardBurn(bool burnedFromField)
+        {
+            if (burnedFromField)
+            {
+                fieldBurnsThisTurn++;
+            }
+            else
+            {
+                handBurnsThisTurn++;
+            }
         }
 
         [Server]
@@ -134,10 +152,10 @@ namespace PlayerStuff
         {
             PlayerStats playerStats = GetComponent<PlayerStats>();
 
-            playerStats.UpdateFreeCardPicks(amount: tempFreePicks_ResetOnPlayerReady, increase: true); 
+            playerStats.UpdateFreeCardPicks(amount: tempFreePicks_ResetOnPlayerReady, increase: true);
             tempFreePicks_ResetOnPlayerReady = 0;
-            
-            playerStats.UpdateFreeCardsOffered(amount: tempFreeOffering_ResetOnPlayerReady, increase: true); 
+
+            playerStats.UpdateFreeCardsOffered(amount: tempFreeOffering_ResetOnPlayerReady, increase: true);
             tempFreeOffering_ResetOnPlayerReady = 0;
         }
 
@@ -150,17 +168,19 @@ namespace PlayerStuff
             numOfCardsDrawnThisTurn = 0;
             cardsPlacedThisTurn = 0;
             creatureActivationsThisTurn = 0;
-            
+            fieldBurnsThisTurn = 0;
+            handBurnsThisTurn = 0;
+
             // temp stats
             PlayerStats playerStats = GetComponent<PlayerStats>();
-            
+
             // temp free picks
             playerStats.UpdateFreeCardPicks(amount: tempFreePicks_ResetOnSwapPhase, increase: false);
             tempFreePicks_ResetOnSwapPhase = 0;
-            
+
             // temp free offering
             // reset back to pre-temp offering
-            playerStats.UpdateFreeCardsOffered(amount: tempFreeOffering_ResetOnSwapPhase, increase: false); 
+            playerStats.UpdateFreeCardsOffered(amount: tempFreeOffering_ResetOnSwapPhase, increase: false);
             tempFreeOffering_ResetOnSwapPhase = 0; // reset temp offering
 
             Server_ResetFloops_OfAllCreatures();
@@ -174,7 +194,7 @@ namespace PlayerStuff
                 runtimeData.EndOfTurn_RunTimeDataIncrement();
             }
         }
-        
+
         [Server]
         private void Server_DiscardSpentSpellsInHand()
         {
@@ -182,7 +202,7 @@ namespace PlayerStuff
                 .Where(card => card != null
                                && card.TryGetComponent(out SpellMovement spell)
                                && !spell.UsesLeft) // no uses left 
-                .ToList();   // snapshot before the list changes
+                .ToList(); // snapshot before the list changes
 
             foreach (GameObject card in spentSpells)
             {
@@ -270,7 +290,7 @@ namespace PlayerStuff
 
             return creatures;
         }
-        
+
         /// <summary>
         /// Get all Buildings currently on the field for this player
         /// </summary>
@@ -294,7 +314,7 @@ namespace PlayerStuff
         public List<CharmMovement> Server_GetThisPlayersActiveCharms()
         {
             List<CharmMovement> charms = new List<CharmMovement>();
-            
+
             foreach (GameObject card in serverActiveFieldCards)
             {
                 if (card != null && card.TryGetComponent(out CharmMovement build))

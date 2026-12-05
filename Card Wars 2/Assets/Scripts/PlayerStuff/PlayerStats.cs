@@ -197,17 +197,23 @@ namespace PlayerStuff
 
             if (!cardMove.CanMoveCard)
             {
-                Debug.LogWarning($"Can't burn this card ({cardToBurn.name}), because it isn't your turn card");
+                Debug.LogWarning($"Can't burn this card ({cardToBurn.name}), because it isn't your turn");
                 return;
             }
+            
+            CardStats cardStats = cardToBurn.GetComponent<CardStats>();
 
+            if (!cardStats.canBeBurned)
+            {
+                Debug.LogWarning($"{cardToBurn.name} can't be burned: blocked via spell or rune");
+                return;
+            }
+            
             if (cardMove.cardState == CardMovement.CardState.Discard)
             {
                 Debug.LogWarning($"Can't burn this card ({cardToBurn.name}), because it is in the discard pile");
                 return;
             }
-
-            CardStats cardStats = cardToBurn.GetComponent<CardStats>();
             
             // Burning from hand: refund shards, no cost
             if (cardMove.cardState == CardMovement.CardState.Hand)
@@ -219,38 +225,32 @@ namespace PlayerStuff
                 } // can be burned from hand
                 
                 shards += cardStats.burnInHandReturn;
-                cardMove.BurnCard();
-                return;
             }
-            
-            if (!cardStats.canBeBurned)
+            else
             {
-                Debug.LogWarning($"{cardToBurn.name} can't be burned: blocked via spell or rune");
-                return;
+                // Burning from the field: costs shards
+                if (shards < cardStats.burnCost)
+                {
+                    Debug.LogWarning(
+                        $"{cardToBurn.name} can't be burned: insufficient funds ({shards}/{cardStats.burnCost})");
+                    return;
+                }
+
+                // spend shards for field cards
+                shards -= cardStats.burnCost;
             }
 
-            // Burning from the field: costs shards
-            if (shards < cardStats.burnCost)
-            {
-                Debug.LogWarning($"{cardToBurn.name} can't be burned: insufficient funds ({shards}/{cardStats.burnCost})");
-                return;
-            }
-            
-            // spend shards for field cards
-            shards -= cardStats.burnCost;
-
-            // todo have unique burns for each card type maybe
-            GlobalBroadcastBurn(cardToBurn);
+            GlobalBroadcastBurn(cardToBurn, cardMove.cardState != CardMovement.CardState.Hand);
             cardMove.BurnCard();
         }
 
         // todo maybe split this function into each card type, so you don't have to use any
-        private void GlobalBroadcastBurn(GameObject burnedCard)
+        private void GlobalBroadcastBurn(GameObject burnedCard, bool fieldBurn)
         {
             CardMovement burnedCardMovement = burnedCard.GetComponent<CardMovement>();
 
             // now each card type can broadcast their own thing, so abilities don't have to ask for all card types if they only care about one
-            burnedCardMovement.GlobalBroadcastCardBurned();
+            burnedCardMovement.GlobalBroadcastCardBurned(fieldBurn);
 
             /*if (GlobalAbilityEventManager.GlobalAbilityManagerInstance != null)
             {
@@ -374,6 +374,14 @@ namespace PlayerStuff
         private void TargetOfferCardsOnModal(NetworkConnection target, int cardsToChoose, int cardsToOffer)
         {
             GetComponent<Player>().deckCollection.OfferCardsPreview(cardsToChoose, cardsToOffer);
+        }
+
+        [Server]
+        public void UpdateShards(int amount, bool earn)
+        {
+            int change = earn ? amount : -amount;
+            
+            shards += change;
         }
 
         /// <summary>

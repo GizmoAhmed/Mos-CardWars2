@@ -412,7 +412,7 @@ namespace CardScripts.CardMovements
         /// Base call that broadcasts AnyCardBurned, overrides in the child card types (creature, building, etc) need to call this as well as broadcast their own type
         /// </summary>
         [Server]
-        public virtual void GlobalBroadcastCardBurned()
+        public virtual void GlobalBroadcastCardBurned(bool fieldBurn)
         {
             if (GlobalAbilityEventManager.GlobalAbilityManagerInstance != null)
             {
@@ -426,6 +426,10 @@ namespace CardScripts.CardMovements
                 // tell event manager to tell everyone (that cares) that a card was burned
                 GlobalAbilityEventManager.GlobalAbilityManagerInstance.TriggerEvents_ForAllSubscribersOfType(
                     burnData);
+                
+                // track burn this turn
+                thisCardOwnerPlayerStats.GetComponent<PlayerCardTracker>().
+                    Server_IncrementCardBurn(fieldBurn);
             }
             else
             {

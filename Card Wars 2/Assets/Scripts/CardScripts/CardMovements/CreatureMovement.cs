@@ -187,9 +187,9 @@ namespace CardScripts.CardMovements
         }
         
         [Server]
-        public override void GlobalBroadcastCardBurned()
+        public override void GlobalBroadcastCardBurned(bool fieldBurn)
         {
-            base.GlobalBroadcastCardBurned(); // broadcasts AnyCardBurned for those who care
+            base.GlobalBroadcastCardBurned(fieldBurn); // broadcasts AnyCardBurned for those who care
             
             if (GlobalAbilityEventManager.GlobalAbilityManagerInstance != null)
             {

@@ -294,6 +294,16 @@ namespace Extensions
             return yourBuildings;
         }
         
+        public static List<CharmMovement> Ext_GetAllActiveCharmsForThisPlayer(this GameObject card)
+        {
+            List<CharmMovement> charms = card.Ext_GetOwningCardTracker().Server_GetThisPlayersActiveCharms();
+
+            if (charms.Count == 0)
+                Debug.LogWarning("Attempted to get all active charms for this player, none found");
+
+            return charms;
+        }
+        
         public static List<CreatureStats> Ext_GetAllOpponentsActiveCreatures(this GameObject card)
         {
             PlayerCardTracker oppsCardTracker = card.Ext_GetOpponentCardTracker();
@@ -308,17 +318,22 @@ namespace Extensions
 
             return oppsCreatures;
         }
+        
+        public static List<BuildingMovement> Ext_GetAllOpponentsActiveBuildings(this GameObject card)
+        {
+            List<BuildingMovement> oppBuildings = card.Ext_GetOpponentCardTracker().Server_GetThisPlayersActiveBuildings();
+
+            /*if (oppBuildings.Count == 0)
+                Debug.LogWarning("Attempted to get all active opp buildings, none found");*/
+
+            return oppBuildings;
+        }
 
         public static List<CharmMovement> Ext_GetAllOppActiveCharms(this GameObject card)
         {
             PlayerCardTracker oppsCardTracker = card.Ext_GetOpponentCardTracker();
 
             List<CharmMovement> oppCharms = oppsCardTracker.Server_GetThisPlayersActiveCharms();
-
-            if (oppCharms.Count == 0)
-            {
-                return null;
-            }
             
             return oppCharms;
         }
