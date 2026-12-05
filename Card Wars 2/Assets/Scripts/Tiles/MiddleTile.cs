@@ -27,7 +27,8 @@ namespace Tiles
         
         public bool HasCreature => logicalCreature != null;
         public bool HasBuilding => logicalBuilding != null;
-        public bool HasCreatureAndBuilding => HasCreature && HasBuilding;
+        public bool HasBothCreatureAndBuilding => HasCreature && HasBuilding;
+        public bool IsEmptyTile => logicalCreature == null && logicalBuilding == null;
 
         void Awake()
         {

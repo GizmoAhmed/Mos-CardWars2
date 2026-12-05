@@ -10,18 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47b3e7333928459cbd56bcb6d380f0d1, type: 3}
-  m_Name: BlueFairy_Creature
+  m_Name: Fairy_CreatureSO
   m_EditorClassIdentifier: 
-  cardName: BLUE FAIRY
-  mainImage: {fileID: 21300000, guid: 34bcb8307da3f7c459e58d9380b47274, type: 3}
-  soul: 1
-  abilityDescription: 
+  cardName: FAIRY
+  mainImage: {fileID: 21300000, guid: c6b4bb8d2e835b3428bf404433581f90, type: 3}
+  soul: 2
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: 3eca631e9c4de124a878026c58510b4b, type: 2}
-  cardRarity: 0
-  element: 1
-  elementSprite: {fileID: 21300000, guid: 721a34d7fd8f8be4cb12e322feff275d, type: 3}
-  abilityCost: 0
+  ability: {fileID: 11400000, guid: 692479ed580396741a539d7d3a177a15, type: 2}
+  cardRarity: 1
+  abilityCost: 2
   attack: 0
-  defense: 10
+  defense: 5
+  element: 3
+  elementSprite: {fileID: 21300000, guid: 94c442535ef1d3c47bb8085d9e16bc77, type: 3}

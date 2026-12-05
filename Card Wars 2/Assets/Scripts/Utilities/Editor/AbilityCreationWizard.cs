@@ -333,6 +333,8 @@ using CardScripts.Abilities.AbilityClasses;
 using UnityEngine;
 using PlayerStuff;
 using Tiles;
+using System.Collections.Generic;
+using CardScripts.CardStats_Folder;
 
 [CreateAssetMenu(
     fileName = ""{_previewClassName}"", 
@@ -383,20 +385,23 @@ public class {_previewClassName} : {baseClass}
 
         private string GetValidateMethod()
         {
-            // only active abilities have a ValidateAbility to override
             if (_abilityType != AbilityType.Active) return "";
 
-            return @"
-
-            public override bool ValidateAbility(GameObject thisCard)
+            string[] lines =
             {
-                if (!base.ValidateAbility(thisCard))
-                {
-                    return false; // base checks fail
-                }
+                "",
+                "    public override bool ValidateAbility(GameObject thisCard)",
+                "    {",
+                "        if (!base.ValidateAbility(thisCard))",
+                "        {",
+                "            return false; // base checks fail",
+                "        }",
+                "",
+                "        return true;",
+                "    }"
+            };
 
-                return true;
-            }";
+            return System.Environment.NewLine + string.Join(System.Environment.NewLine, lines);
         }
     }
 }

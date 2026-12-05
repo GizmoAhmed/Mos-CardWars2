@@ -15,18 +15,10 @@ public class ActivateAnAdjacentCreature_ThenDamageThis_Creature : ActiveAbilityS
     public int selfDamage;
 
     public AdjacentSide Side;
-
-    public enum AdjacentSide
-    {
-        Left,
-        Right
-    }
         
     public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)
     {
-        string leftOrRight = Side == AdjacentSide.Left ? "left" : "right";
-        
-        MiddleTile adj = thisCard.Ext_GetEitherAdjacentTile(leftOrRight);
+        MiddleTile adj = GetTileToSide(thisCard, Side);
 
         if (adj == null || adj.logicalCreature == null) // in a position where there is not right or left, or simply no creature on that tile 
         {

@@ -13390,6 +13390,7 @@ MonoBehaviour:
   syncInterval: 0
   debugDeck:
   - {fileID: 11400000, guid: 9103be960578c464bb5163b67a1a1cb9, type: 2}
+  - {fileID: 11400000, guid: 9e493204c9f250947ae01614d19d9a95, type: 2}
   - {fileID: 11400000, guid: 9b0ff52be297879469a381aa445128e0, type: 2}
   - {fileID: 11400000, guid: 4a29eae40c5a9794a9760823a765f96c, type: 2}
   - {fileID: 11400000, guid: 9ca264ec965bd1d4aa68d563cd888f3d, type: 2}
@@ -13398,6 +13399,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5c5c3f68d74939545877a3619bb7bd34, type: 2}
   - {fileID: 11400000, guid: ac72aee6367168c439c399513b215c71, type: 2}
   - {fileID: 11400000, guid: 9c61e976848277b4ba43f96be319557e, type: 2}
+  - {fileID: 11400000, guid: 8559f16a97f893f4384ab9f7e1ac05cf, type: 2}
+  - {fileID: 11400000, guid: 84ea038b44e0cf4499e61811d06078e4, type: 2}
+  - {fileID: 11400000, guid: 04f7de724f4dfc649b0ac71bc5abef2e, type: 2}
+  - {fileID: 11400000, guid: bd67f097bf776ff44baee0a04ab5cd20, type: 2}
+  - {fileID: 11400000, guid: 32d4d84214ace4e439d7a0d65f1d28af, type: 2}
+  - {fileID: 11400000, guid: 16db91d45bd285c44b909610f9359b5a, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0

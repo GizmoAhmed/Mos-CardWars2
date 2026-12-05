@@ -257,9 +257,29 @@ namespace CardScripts.CardStats_Folder
             
             anim.Server_JiggleCard();
         }
+        
+        [Server]
+        public void UpdateBurnReturn(int amount, bool increase, Transform source = null)
+        {
+            if (increase)
+            {
+                burnInHandReturn += amount;
+            }
+            else
+            {
+                burnInHandReturn -= amount;
+            }
+            
+            if (source != null) // source was passed, use it to draw line
+            {
+                RpcDrawLineToTarget(from: source);
+            }
+            
+            anim.Server_JiggleCard();
+        }
 
         [Server]
-        public void UpdateBonusLuck(int amount, bool buff)
+        public void UpdateBonusLuck(int amount, bool buff, Transform source = null)
         {
             if (buff)
             {
@@ -268,6 +288,11 @@ namespace CardScripts.CardStats_Folder
             else
             {
                 cardBonusLuck -= amount;
+            }
+            
+            if (source != null) // source was passed, use it to draw line
+            {
+                RpcDrawLineToTarget(from: source);
             }
             
             anim.Server_JiggleCard();

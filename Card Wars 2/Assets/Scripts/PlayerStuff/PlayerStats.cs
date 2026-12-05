@@ -27,6 +27,8 @@ namespace PlayerStuff
         [SyncVar(hook = nameof(Hook_PlayerMaxSoulUIUpdate))]
         public int maxSoul;
 
+        public bool OverSouled => currentSoul < 0;
+
         [Tooltip(
             "The amount of cards blocking this player's ability to upgrade their soul. If zero, there are no blockers. If > 0, soul is being blocked.")]
         [SyncVar]

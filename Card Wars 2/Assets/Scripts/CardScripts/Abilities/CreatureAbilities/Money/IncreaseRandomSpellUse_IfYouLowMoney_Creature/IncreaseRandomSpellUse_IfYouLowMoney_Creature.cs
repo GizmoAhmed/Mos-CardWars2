@@ -9,7 +9,7 @@ using Tiles;
 
 [CreateAssetMenu(
     fileName = "IncreaseRandomSpellUse_IfYouLowMoney_Creature", 
-    menuName = "Abilities/Creature/IncreaseRandomSpellUse_IfYouLowMoney_Creature")]
+    menuName = "Abilities/Creature/Money/IncreaseRandomSpellUse_IfYouLowMoney_Creature")]
 public class IncreaseRandomSpellUse_IfYouLowMoney_Creature : ActiveAbilitySO
 {
     [Tooltip("Percentage increase of spell use")]

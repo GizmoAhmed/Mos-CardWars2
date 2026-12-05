@@ -20,6 +20,20 @@ namespace CardScripts.Abilities
     [Serializable]
     public abstract class CardAbilitySO : ScriptableObject
     {
+        public enum AdjacentSide
+        {
+            Left,
+            Right
+        }
+
+        [Server]
+        protected virtual MiddleTile GetTileToSide(GameObject thisCard, AdjacentSide side)
+        {
+            string leftOrRight = side == AdjacentSide.Left ? "left" : "right";
+        
+            return thisCard.Ext_GetEitherAdjacentTile(leftOrRight);
+        }
+
         [TextArea] public string abilityDescription;
         
         public virtual string SpecifyAbilityDescription()
