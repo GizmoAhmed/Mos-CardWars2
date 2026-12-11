@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d33691d1699b6f4dba64aac3eb62561, type: 3}
   m_Name: WeakenCreature_ToAddDrain_CreatureSO
   m_EditorClassIdentifier: 
-  drainGainPerWeaken: 1
+  abilityDescription: Gain +1 drain for every {strLossForOneDrain} strength on this
+    creature. Lose all strength
+  strLossForOneDrain: 3

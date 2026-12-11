@@ -10,18 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47b3e7333928459cbd56bcb6d380f0d1, type: 3}
-  m_Name: JakeData
+  m_Name: Moth_CreatureSO
   m_EditorClassIdentifier: 
-  cardName: JAKE
-  mainImage: {fileID: 21300000, guid: bda1280258f16bc43aa9cb73f5dd26dc, type: 3}
-  soul: 1
-  abilityDescription: Convert all strength to drain
+  cardName: MOTH
+  mainImage: {fileID: 21300000, guid: 08af2f455ea32f44e997802498f5e5d7, type: 3}
+  soul: 3
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: b32778161c55e9842bc73e4dacf3d531, type: 2}
+  ability: {fileID: 11400000, guid: a9b2cf1a7f6bee34aa4d0377185db655, type: 2}
   cardRarity: 0
-  element: 0
-  elementSprite: {fileID: 21300000, guid: 138148427b378e948a772d18bc751a5c, type: 3}
   abilityCost: 4
-  attack: 1
-  defense: 10
+  attack: 0
+  defense: 8
+  element: 3
+  elementSprite: {fileID: 21300000, guid: 94c442535ef1d3c47bb8085d9e16bc77, type: 3}

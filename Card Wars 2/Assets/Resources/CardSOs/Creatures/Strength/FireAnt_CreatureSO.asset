@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47b3e7333928459cbd56bcb6d380f0d1, type: 3}
-  m_Name: TEST_CreatureSO
+  m_Name: FireAnt_CreatureSO
   m_EditorClassIdentifier: 
-  cardName: TEST
-  mainImage: {fileID: 21300000, guid: d364561da828db541af9d2dab0ff8f95, type: 3}
+  cardName: Fire Ant
+  mainImage: {fileID: 21300000, guid: f18922f75375f6f4784006204b951533, type: 3}
   soul: 3
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: a9b2cf1a7f6bee34aa4d0377185db655, type: 2}
+  ability: {fileID: 11400000, guid: b32778161c55e9842bc73e4dacf3d531, type: 2}
   cardRarity: 0
   abilityCost: 4
-  attack: 0
+  attack: 1
   defense: 8
   element: 0
-  elementSprite: {fileID: 0}
+  elementSprite: {fileID: 21300000, guid: 138148427b378e948a772d18bc751a5c, type: 3}

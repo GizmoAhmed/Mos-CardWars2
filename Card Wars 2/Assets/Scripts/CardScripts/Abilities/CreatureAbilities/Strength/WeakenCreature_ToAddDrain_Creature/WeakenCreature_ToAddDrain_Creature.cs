@@ -6,31 +6,42 @@ using UnityEngine;
 
 namespace CardScripts.Abilities.CreatureAbilities.Strength.WeakenCreature_ToAddDrain_Creature
 {
-    [CreateAssetMenu(fileName = "WeakenCreature_ToAddDrain_Creature", menuName = "Abilities/Creature/Strength/WeakenCreature_ToAddDrain_Creature")]
+    [CreateAssetMenu(fileName = "WeakenCreature_ToAddDrain_Creature",
+        menuName = "Abilities/Creature/Strength/WeakenCreature_ToAddDrain_Creature")]
     public class WeakenCreature_ToAddDrain_Creature : ActiveAbilitySO
     {
-        public int drainGainPerWeaken;
-    
+        public int strLossForOneDrain;
+
         public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)
         {
             CreatureStats creatureStats = thisCard.GetComponent<CreatureStats>();
 
-            if (creatureStats == null)
+            if (creatureStats.strength < strLossForOneDrain) return;
+
+            int str = creatureStats.strength;
+            int drainGain = str / strLossForOneDrain;
+            
+            PlayerStats player = thisCard.GetComponent<CreatureMovement>().thisCardOwnerPlayerStats;
+            player.UpdateDrain(amount: drainGain, increase: true);
+
+            creatureStats.UpdateCreatureStrength(creatureStats.strength, false);
+        }
+
+        public override bool ValidateAbility(GameObject thisCard)
+        {
+            if (!base.ValidateAbility(thisCard)) 
+            { 
+                return false; // base checks fail
+            }
+            // if base checks pass, continue ↓
+
+            if (thisCard.GetComponent<CreatureStats>().strength < strLossForOneDrain)
             {
-                Debug.LogError($"Self Strength Buff can't execute on ({thisCard.name}) because creature stats is null");
-                return;
+                FloatCustomText_FromValidationReject(thisCard, $"Need at least {strLossForOneDrain} strength to use");
+                return false;
             }
 
-            if (creatureStats.strength > 0)
-            {
-                PlayerStats player = thisCard.GetComponent<CreatureMovement>().thisCardOwnerPlayerStats;
-                player.UpdateDrain(amount: creatureStats.strength * drainGainPerWeaken, increase: true);
-                // player.drain += (creatureStats.strength * drainGainPerWeaken); // gain +X drain per strength weakened
-            
-                // lose all strength
-                creatureStats.UpdateCreatureStrength(creatureStats.strength, false);
-                // AnimateAbilityExecute(thisCard);
-            }
+            return true;
         }
     }
 }
