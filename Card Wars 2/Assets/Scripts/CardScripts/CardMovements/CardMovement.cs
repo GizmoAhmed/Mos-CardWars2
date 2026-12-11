@@ -193,8 +193,7 @@ namespace CardScripts.CardMovements
             {
                 StartCoroutine(SnapBackToHand());
                 
-                CardAnimator anim = GetComponent<CardAnimator>();
-                anim.FloatText("Can't place here", Color.red);
+                CardAnimator.FloatText("Can't place here", Color.red);
             }
 
             // Clear hovered tile
@@ -491,8 +490,7 @@ namespace CardScripts.CardMovements
             // if player has negative soulUse and this card cost something, can't place
             if (cardStats.soulUse > 0 & thisCardOwnerPlayerStats.currentSoul <= 0)
             {
-                Debug.LogWarning(
-                    $"Not enough soul ({thisCardOwnerPlayerStats.currentSoul}) to place this card ({gameObject.name} [Soul Use = {cardStats.soulUse}])");
+                CardAnimator.FloatText("Not Enough Soul", Color.red);
                 return false;
             }
 
