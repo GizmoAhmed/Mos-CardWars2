@@ -8,7 +8,7 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "MatchDefenseOfAnAdjacentCreature_Creature",
-    menuName = "Abilities/Creature/MatchDefenseOfAnAdjacentCreature_Creature")]
+    menuName = "Abilities/Creature/Defense/MatchDefenseOfAnAdjacentCreature_Creature")]
 public class MatchDefenseOfAnAdjacentCreature_Creature : ActiveAbilitySO
 {
     public AdjacentSide Side;

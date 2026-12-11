@@ -9,7 +9,7 @@ using Tiles;
 
 [CreateAssetMenu(
     fileName = "GetXFreeDrawPickThisTurn_Creature", 
-    menuName = "Abilities/Creature/GetXFreeDrawPickThisTurn_Creature")]
+    menuName = "Abilities/Creature/Draw/GetXFreeDrawPickThisTurn_Creature")]
 public class GetXFreeDrawPickThisTurn_ThenDamageSelf_Creature : ActiveAbilitySO
 {
     public int tempPicks;

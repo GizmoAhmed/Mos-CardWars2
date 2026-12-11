@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ca6c83453143b46b228c75f21479cd, type: 3}
   m_Name: EarnShardsIfYouHaveLessCharmsThanOpp_CreatureSO
   m_EditorClassIdentifier: 
-  abilityDescription: Earn +{shardsEarned} if you have less charms on the field than
-    you opponent
+  abilityDescription: Earn +{shardsEarned} shards if you have less charms on the
+    field than you opponent
   shardsEarned: 5

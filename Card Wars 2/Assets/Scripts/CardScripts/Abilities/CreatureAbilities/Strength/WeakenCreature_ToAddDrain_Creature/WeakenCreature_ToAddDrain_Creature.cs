@@ -24,7 +24,8 @@ namespace CardScripts.Abilities.CreatureAbilities.Strength.WeakenCreature_ToAddD
             if (creatureStats.strength > 0)
             {
                 PlayerStats player = thisCard.GetComponent<CreatureMovement>().thisCardOwnerPlayerStats;
-                player.drain += (creatureStats.strength * drainGainPerWeaken); // gain +X drain per strength weakened
+                player.UpdateDrain(amount: creatureStats.strength * drainGainPerWeaken, increase: true);
+                // player.drain += (creatureStats.strength * drainGainPerWeaken); // gain +X drain per strength weakened
             
                 // lose all strength
                 creatureStats.UpdateCreatureStrength(creatureStats.strength, false);

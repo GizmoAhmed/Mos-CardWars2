@@ -28,7 +28,8 @@ public class IncreaseDrain_EachTurn_IfPlayerLowMoney_Charm : PassiveAbilitySO
 
         if (thisPlayer.shards < moneyThreshold)
         {
-            thisPlayer.drain += drainAmount;
+            thisPlayer.UpdateDrain(amount: drainAmount, increase: true);
+            // thisPlayer.drain += drainAmount;
             AnimateAbilityExecute(thisCard);
         }
     }

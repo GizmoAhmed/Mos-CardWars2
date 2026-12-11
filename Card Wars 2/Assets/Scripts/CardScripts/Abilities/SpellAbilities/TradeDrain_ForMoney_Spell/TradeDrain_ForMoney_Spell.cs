@@ -18,7 +18,8 @@ public class TradeDrain_ForMoney_Spell : CastAbilitySO
     {
         PlayerStats player = thisCard.Ext_GetOwningPlayerStats();
 
-        player.drain -= drainLoss;
+        player.UpdateDrain(amount: drainLoss, increase: false);
+        // player.drain -= drainLoss;
         player.shards += shardGain;
     }
 }

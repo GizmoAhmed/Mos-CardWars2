@@ -25,7 +25,8 @@ public class IncreaseDrain_IfDefenseAboveX_Creature : ActiveAbilitySO
 
         PlayerStats player = thisCard.Ext_GetOwningPlayerStats();
         
-        player.drain += drainIncrease;
+        player.UpdateDrain(amount: drainIncrease, increase: true);
+        // player.drain += drainIncrease;
         // AnimateAbilityExecute(thisCard);
     }
 }

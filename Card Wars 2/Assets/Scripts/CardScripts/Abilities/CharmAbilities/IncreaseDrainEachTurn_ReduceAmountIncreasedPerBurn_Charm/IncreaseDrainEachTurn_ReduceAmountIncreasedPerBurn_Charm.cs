@@ -77,7 +77,8 @@ public class IncreaseDrainEachTurn_ReduceAmountIncreasedPerBurn_Charm : PassiveA
                 PlayerStats player = thisCard.Ext_GetOwningPlayerStats();
                 
                 // buff drain
-                player.drain += data.customInts[DrainBuffKey];
+                player.UpdateDrain(amount: data.customInts[DrainBuffKey], increase: true);
+                // player.drain += data.customInts[DrainBuffKey];
                 AnimateAbilityExecute(thisCard);                
                 break;
 

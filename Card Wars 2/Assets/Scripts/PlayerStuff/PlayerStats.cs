@@ -10,6 +10,7 @@ using CardScripts.CardStats_Folder;
 using CardScripts.CardStatss;
 using Mirror;
 using Tiles;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace PlayerStuff
@@ -309,7 +310,8 @@ namespace PlayerStuff
                     int drainRate = 2; // todo could equal ability cost
                     int nonNegFloopsLeft = creatureStats.floopsLeft * -1;
 
-                    drain -= nonNegFloopsLeft * drainRate;
+                    UpdateDrain(amount: nonNegFloopsLeft * drainRate, increase: false);
+                    // drain -= nonNegFloopsLeft * drainRate;
                 }
 
                 // activates and broadcasts
@@ -325,6 +327,7 @@ namespace PlayerStuff
         /// <summary>
         /// Called at end of each turn
         /// </summary>
+        [Server]
         public void DrainHealth()
         {
             health -= drain;
@@ -382,6 +385,14 @@ namespace PlayerStuff
             int change = earn ? amount : -amount;
             
             shards += change;
+        }
+        
+        [Server]
+        public void UpdateDrain(int amount, bool increase)
+        {
+            int change = increase ? amount : -amount;
+            
+            drain += change;
         }
 
         /// <summary>

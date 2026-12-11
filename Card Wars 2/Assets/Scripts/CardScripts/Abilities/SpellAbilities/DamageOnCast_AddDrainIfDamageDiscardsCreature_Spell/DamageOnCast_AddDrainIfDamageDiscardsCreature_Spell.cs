@@ -32,7 +32,8 @@ public class DamageOnCast_AddDrainIfDamageDiscardsCreature_Spell : CastAbilitySO
         {
             PlayerStats player = thisCard.Ext_GetOwningPlayerStats();
             
-            player.drain += drainGained;
+            player.UpdateDrain(amount: drainGained, increase: true);
+            // player.drain += drainGained;
         }
     }
 }
