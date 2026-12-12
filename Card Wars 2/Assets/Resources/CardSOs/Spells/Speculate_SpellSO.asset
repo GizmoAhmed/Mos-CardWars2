@@ -10,14 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Dynamite_Spell
+  m_Name: Speculate_SpellSO
   m_EditorClassIdentifier: 
-  cardName: Dynamite
-  mainImage: {fileID: 21300000, guid: 03b46e4e7f9745544a50b0692a9a883e, type: 3}
+  cardName: SPECULATE
+  mainImage: {fileID: 21300000, guid: 9ddf3ca015487f54fb6a32f6698a8652, type: 3}
   soul: -1
-  abilityDescription: 
+  abilityDescription: 50% chance to either double a stat or destory the creature
   burnCost: 2
-  burnReturn: 3
-  ability: {fileID: 11400000, guid: c1f4f89610d10944e881417f525a60d6, type: 2}
-  cardRarity: 1
-  uses: 1
+  ability: {fileID: 11400000, guid: 28b7b7c422d993c48bd4f5435fe6c880, type: 2}
+  uses: 2

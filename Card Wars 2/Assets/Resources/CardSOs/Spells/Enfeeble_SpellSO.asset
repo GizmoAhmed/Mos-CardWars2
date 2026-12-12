@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Profit_Spell
+  m_Name: Enfeeble_SpellSO
   m_EditorClassIdentifier: 
-  cardName: PROFIT
-  mainImage: {fileID: 21300000, guid: e6c5a796e31028c4cbcf2aa72d65fc66, type: 3}
+  cardName: ENFEEBLE
+  mainImage: {fileID: 21300000, guid: f88c2ab436bb04b4ba5994932505330b, type: 3}
   soul: -1
-  abilityDescription: Earn X Shards
+  abilityDescription: Weaken creature -3
   burnCost: 2
-  ability: {fileID: 11400000, guid: 6c86c0690e3966c4fa43ca5d04706d07, type: 2}
-  uses: 2
+  ability: {fileID: 11400000, guid: a4052b9432ae8ac43ba4701ad12c80f4, type: 2}
+  uses: 3

@@ -11,7 +11,7 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "DestroyAnyCard_WithMatchingSoul_Creature", 
-    menuName = "Abilities/Creature/DestroyAnyCard_WithMatchingSoul_Creature")]
+    menuName = "Abilities/Creature/Soul/DestroyAnyCard_WithMatchingSoul_Creature")]
 public class DestroyAnyCard_WithMatchingSoul_Creature : ActiveAbilitySO
 {
     // TODO: Add your ability parameters here

@@ -10,14 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Volcano_Spell
+  m_Name: MagicWand_SpellSO
   m_EditorClassIdentifier: 
-  cardName: VOLCANO
-  mainImage: {fileID: 21300000, guid: 02844d409b1130f4f967b32db982877b, type: 3}
+  cardName: MAGIC WAND
+  mainImage: {fileID: 21300000, guid: ccc976e67cb93e84eb1da7143cc71d7a, type: 3}
   soul: -1
-  abilityDescription: DESTROY ALL CARDS IN A LANE
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: 0a99850e82ef20a4e9a324f43a93e174, type: 2}
-  cardRarity: 1
+  ability: {fileID: 11400000, guid: c862ce54603545c419fb2149fc21d86c, type: 2}
+  cardRarity: 0
   uses: 1

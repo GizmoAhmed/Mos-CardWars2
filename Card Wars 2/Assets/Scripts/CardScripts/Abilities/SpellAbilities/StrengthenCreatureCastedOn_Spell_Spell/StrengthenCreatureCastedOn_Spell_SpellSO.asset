@@ -15,4 +15,4 @@ MonoBehaviour:
   abilityDescription: Strengthen +{str} any creature
   castRequirementType: 2
   castSide: 0
-  str: 3
+  str: 4

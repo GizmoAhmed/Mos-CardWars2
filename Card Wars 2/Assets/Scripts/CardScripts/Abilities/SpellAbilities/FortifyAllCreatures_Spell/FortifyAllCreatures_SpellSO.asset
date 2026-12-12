@@ -15,4 +15,4 @@ MonoBehaviour:
   abilityDescription: Foritfy +{fortify} for all your creatures
   castRequirementType: 0
   castSide: 1
-  fortify: 3
+  fortify: 2

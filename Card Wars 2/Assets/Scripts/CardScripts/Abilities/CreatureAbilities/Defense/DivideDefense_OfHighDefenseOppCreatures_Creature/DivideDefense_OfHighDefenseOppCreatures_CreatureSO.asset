@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3519de16c18b63f4f91ff4c2e1346712, type: 3}
   m_Name: DivideDefense_OfHighDefenseOppCreatures_CreatureSO
   m_EditorClassIdentifier: 
-  defenseThreshold: 5
+  abilityDescription: Divide opponent's creatures' defense by {divisor} if they have
+    a defense higher than {defenseThreshold}
+  defenseThreshold: 45
+  divisor: 2

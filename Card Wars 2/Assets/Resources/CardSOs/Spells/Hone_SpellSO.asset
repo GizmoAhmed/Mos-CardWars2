@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Shock_Spell
+  m_Name: Hone_SpellSO
   m_EditorClassIdentifier: 
-  cardName: SHOCK
-  mainImage: {fileID: 21300000, guid: f8cc344bcd198c74b9db2ac70bab1f47, type: 3}
+  cardName: HONE
+  mainImage: {fileID: 21300000, guid: c002942085c8ee24399ea06f4335f272, type: 3}
   soul: -1
-  abilityDescription: Deal X Damage to all opposing creatures
   burnCost: 2
-  ability: {fileID: 11400000, guid: a87de1dcbf91dd742b9cfa4838b5fdec, type: 2}
-  uses: 1
+  burnReturn: 3
+  ability: {fileID: 11400000, guid: 1319695d91c4bc04e8687eb78bb6c462, type: 2}
+  cardRarity: 0
+  uses: 4

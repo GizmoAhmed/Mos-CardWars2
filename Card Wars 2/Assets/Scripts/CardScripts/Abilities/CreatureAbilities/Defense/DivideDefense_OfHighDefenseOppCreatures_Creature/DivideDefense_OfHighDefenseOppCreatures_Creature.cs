@@ -14,6 +14,8 @@ public class DivideDefense_OfHighDefenseOppCreatures_Creature : ActiveAbilitySO
 {
     [Tooltip("Opp creature that have defense >= to this, get effected")]
     public int defenseThreshold;
+
+    public int divisor;
         
     public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)
     {
@@ -23,13 +25,11 @@ public class DivideDefense_OfHighDefenseOppCreatures_Creature : ActiveAbilitySO
         {
             if (oppFieldCard.defense >= defenseThreshold)
             {
-                int debuffAmount = oppFieldCard.defense / 2; // half
+                int debuffAmount = oppFieldCard.defense / divisor; // half
                 
                 //debuff
                 oppFieldCard.UpdateCreatureDefense(amount: debuffAmount, buff: false, applyMult: true);
             }
         }
-        
-        // AnimateAbilityExecute(thisCard);
     }
 }

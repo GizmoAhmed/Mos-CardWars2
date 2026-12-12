@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fb68c8f95153714d81d4dda5eb53b56, type: 3}
   m_Name: DoubleSoulUse_OnRandomOppCard_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: Double the soul on a random opposing card on the field
+  soulMult: 1

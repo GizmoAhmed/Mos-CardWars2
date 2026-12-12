@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: BoneAxe_Spell
+  m_Name: Dynamite_SpellSO
   m_EditorClassIdentifier: 
-  cardName: BONE AXE
-  mainImage: {fileID: 21300000, guid: df0a05252d8c7a04a947f7d163fc2ee0, type: 3}
+  cardName: Dynamite
+  mainImage: {fileID: 21300000, guid: 03b46e4e7f9745544a50b0692a9a883e, type: 3}
   soul: -1
   abilityDescription: 
   burnCost: 2
-  ability: {fileID: 11400000, guid: 544fd0dc59c63e14eb60fae7614e7a9b, type: 2}
-  uses: 3
+  burnReturn: 3
+  ability: {fileID: 11400000, guid: c1f4f89610d10944e881417f525a60d6, type: 2}
+  cardRarity: 1
+  uses: 1

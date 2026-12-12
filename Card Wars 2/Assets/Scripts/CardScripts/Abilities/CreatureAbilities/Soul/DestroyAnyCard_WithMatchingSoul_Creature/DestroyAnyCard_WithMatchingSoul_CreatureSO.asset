@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1db1d14c7d7de4045a77a219eea44fd7, type: 3}
   m_Name: DestroyAnyCard_WithMatchingSoul_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: Destroy all cards on the field that have the same amount of
+    soul as this creature

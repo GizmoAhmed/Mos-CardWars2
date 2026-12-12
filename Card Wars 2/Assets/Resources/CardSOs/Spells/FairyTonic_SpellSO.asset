@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: BigRay_Spell
+  m_Name: FairyTonic_SpellSO
   m_EditorClassIdentifier: 
-  cardName: Big Ray
-  mainImage: {fileID: 21300000, guid: c7b4180e730c0054ea69c93892fbde74, type: 3}
+  cardName: Fairy Tonic
+  mainImage: {fileID: 21300000, guid: 378f5e422dd2bd743ab1d16ce842301e, type: 3}
   soul: -1
-  abilityDescription: Buff Creature for each turn it was active
+  abilityDescription: Place on creature to give it +1 strength and +1 defense.
   burnCost: 2
-  ability: {fileID: 11400000, guid: 265a3a48a26476e448d6d2ce064ede2e, type: 2}
+  ability: {fileID: 11400000, guid: cab4349e07465de45aa325a126a77628, type: 2}
   uses: 2

@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: GoldDagger_Spell
+  m_Name: BoneAxe_SpellSO
   m_EditorClassIdentifier: 
-  cardName: GOLD DAGGER
-  mainImage: {fileID: 21300000, guid: 5135297b16490484f93a8f1a95b74282, type: 3}
+  cardName: BONE AXE
+  mainImage: {fileID: 21300000, guid: df0a05252d8c7a04a947f7d163fc2ee0, type: 3}
   soul: -1
   abilityDescription: 
   burnCost: 2
-  ability: {fileID: 11400000, guid: f9bc06a1d6cb39a41b85a348877ff2c1, type: 2}
-  uses: 2
+  ability: {fileID: 11400000, guid: 544fd0dc59c63e14eb60fae7614e7a9b, type: 2}
+  uses: 3

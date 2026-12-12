@@ -16,5 +16,5 @@ MonoBehaviour:
     any creature
   castRequirementType: 2
   castSide: 0
-  baseStrengthBuffAmount: 1
-  baseDefenseBuffAmount: 1
+  baseStrengthBuffAmount: 2
+  baseDefenseBuffAmount: 2

@@ -16,5 +16,5 @@ MonoBehaviour:
     creature destroyed from this damage
   castRequirementType: 2
   castSide: 0
-  damage: 3
-  drainGained: 5
+  damage: 2
+  drainGained: 4

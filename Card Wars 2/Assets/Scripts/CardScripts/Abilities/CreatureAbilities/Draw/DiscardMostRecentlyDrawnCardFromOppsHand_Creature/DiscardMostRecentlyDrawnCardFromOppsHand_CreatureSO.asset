@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6edb0a5fd35e25a469c2a4e3b3eae969, type: 3}
   m_Name: DiscardMostRecentlyDrawnCardFromOppsHand_CreatureSO
   m_EditorClassIdentifier: 
+  abilityDescription: Discard you opponents most recently drawn card

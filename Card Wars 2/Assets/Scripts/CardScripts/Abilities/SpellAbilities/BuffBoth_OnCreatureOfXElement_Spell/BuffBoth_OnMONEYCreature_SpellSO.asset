@@ -16,6 +16,6 @@ MonoBehaviour:
     of {elementRequirement} element
   castRequirementType: 2
   castSide: 0
-  strengthen: 1
+  strengthen: 3
   fortify: 3
   elementRequirement: 4

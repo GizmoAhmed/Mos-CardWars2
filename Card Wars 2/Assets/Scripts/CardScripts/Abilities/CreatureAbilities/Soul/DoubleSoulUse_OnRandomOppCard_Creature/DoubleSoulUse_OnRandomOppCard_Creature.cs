@@ -12,7 +12,7 @@ using UnityEngine;
     menuName = "Abilities/Creature/Soul/DoubleSoulUse_OnRandomOppCard_Creature")]
 public class DoubleSoulUse_OnRandomOppCard_Creature : ActiveAbilitySO
 {
-    // TODO: Add your ability parameters here
+    public int soulMult;
         
     public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)
     {
@@ -27,9 +27,26 @@ public class DoubleSoulUse_OnRandomOppCard_Creature : ActiveAbilitySO
 
         CardStats randomPicked = oppsActiveCards.Ext_GetRandomFromList();
         
-        randomPicked.UpdateSyncSoulToPlayer(randomPicked.soulUse, source: thisCard.transform); // double
+        randomPicked.UpdateSyncSoulToPlayer(randomPicked.soulUse * soulMult, source: thisCard.transform); // double
+    }
+    
+    public override bool ValidateAbility(GameObject thisCard)
+    {
+        if (!base.ValidateAbility(thisCard))
+        {
+            return false; // base checks fail
+        }
         
-        // AnimateAbilityExecute(thisCard);
-        // AnimateAbilityExecute(randomPicked.gameObject);
+        PlayerCardTracker oppCardTracker = thisCard.Ext_GetOpponentCardTracker();
+
+        List<CardStats> oppsActiveCards = oppCardTracker.Server_GetThisPlayerAllActiveFieldCards();
+
+        if (oppsActiveCards == null || oppsActiveCards.Count == 0)
+        {
+            FloatCustomText_FromValidationReject(thisCard, "No cards with soul on opponent side");
+            return false;
+        }
+        
+        return true;
     }
 }

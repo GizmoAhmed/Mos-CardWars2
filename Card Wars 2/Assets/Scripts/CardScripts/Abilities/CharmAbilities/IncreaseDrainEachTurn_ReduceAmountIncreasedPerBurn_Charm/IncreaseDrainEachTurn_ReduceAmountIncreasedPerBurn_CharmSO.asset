@@ -16,5 +16,5 @@ MonoBehaviour:
     gain by {buffReductionPerBurn} each time you burn a card.
   eventsThatTriggerThisAbility: 010000000a000000
   isExecutableOnPlaced: 1
-  startingDrainBuffAmount: 10
-  buffReductionPerBurn: 2
+  startingDrainBuffAmount: 3
+  buffReductionPerBurn: 1

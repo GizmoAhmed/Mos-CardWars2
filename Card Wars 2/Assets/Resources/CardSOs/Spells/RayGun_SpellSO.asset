@@ -10,14 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: RemoveRunes_Spell
+  m_Name: RayGun_SpellSO
   m_EditorClassIdentifier: 
-  cardName: REMOVE RUNES
-  mainImage: {fileID: 21300000, guid: d2733b903522e0548b160c7f80a10248, type: 3}
+  cardName: Ray Gun
+  mainImage: {fileID: 21300000, guid: c7b4180e730c0054ea69c93892fbde74, type: 3}
   soul: -1
-  abilityDescription: Remove all runes from creature
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: 3a006514100222d4ab916b235fe6b2e5, type: 2}
+  ability: {fileID: 11400000, guid: 265a3a48a26476e448d6d2ce064ede2e, type: 2}
   cardRarity: 0
-  uses: 3
+  uses: 2

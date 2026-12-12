@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: MagicRing_Spell
+  m_Name: GoldDagger_SpellSO
   m_EditorClassIdentifier: 
-  cardName: MAGIC RING
-  mainImage: {fileID: 21300000, guid: 6b5216ce1a95bf04d80b6183d0dfd269, type: 3}
+  cardName: GOLD DAGGER
+  mainImage: {fileID: 21300000, guid: 5135297b16490484f93a8f1a95b74282, type: 3}
   soul: -1
   abilityDescription: 
   burnCost: 2
-  ability: {fileID: 11400000, guid: 9e4f121308719e34f81908e7ee028b8f, type: 2}
-  uses: 1
+  ability: {fileID: 11400000, guid: f9bc06a1d6cb39a41b85a348877ff2c1, type: 2}
+  uses: 2

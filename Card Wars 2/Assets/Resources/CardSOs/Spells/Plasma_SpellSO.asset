@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Clover_Spell
+  m_Name: Plasma_SpellSO
   m_EditorClassIdentifier: 
-  cardName: CLOVER
-  mainImage: {fileID: 1918944737, guid: 32ee6d73b6219e743b0619b3e951ce71, type: 3}
+  cardName: PLASMA
+  mainImage: {fileID: 21300000, guid: ce2e858a6ba96684eadf67c1fb04eaaa, type: 3}
   soul: -1
   burnCost: 2
   burnReturn: 3
-  ability: {fileID: 11400000, guid: f1c8c686c4c368c42a04401bef3ef028, type: 2}
+  ability: {fileID: 11400000, guid: c6bccdf7c27b276448c1be47ede6f9ab, type: 2}
   cardRarity: 0
   uses: 4

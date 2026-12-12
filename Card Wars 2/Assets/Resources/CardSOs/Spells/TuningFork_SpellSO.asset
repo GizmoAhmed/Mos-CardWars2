@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: Enfeeble_Spell
+  m_Name: TuningFork_SpellSO
   m_EditorClassIdentifier: 
-  cardName: ENFEEBLE
-  mainImage: {fileID: 21300000, guid: f88c2ab436bb04b4ba5994932505330b, type: 3}
+  cardName: Tuning Fork
+  mainImage: {fileID: 21300000, guid: 346b9c67620c9514290fd7c81596c9d5, type: 3}
   soul: -1
-  abilityDescription: Weaken creature -3
+  abilityDescription: Activate the ability of the creature casted on
   burnCost: 2
-  ability: {fileID: 11400000, guid: a4052b9432ae8ac43ba4701ad12c80f4, type: 2}
-  uses: 3
+  burnReturn: 3
+  ability: {fileID: 11400000, guid: 9987a1f2902b65045ae17020095f8b29, type: 2}
+  cardRarity: 1
+  uses: 2

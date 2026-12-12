@@ -27,4 +27,24 @@ public class DiscardMostRecentlyDrawnCardFromOppsHand_Creature : ActiveAbilitySO
         
         cardMovement.ServerDiscard();
     }
+    
+    public override bool ValidateAbility(GameObject thisCard)
+    {
+        if (!base.ValidateAbility(thisCard))
+        {
+            return false; // base checks fail
+        }
+        
+        PlayerCardTracker oppCardTracker = thisCard.Ext_GetOpponentCardTracker();
+
+        List<GameObject> oppHand = oppCardTracker.GetThisPlayersHand();
+
+        if (oppHand.Count == 0)
+        {
+            FloatCustomText_FromValidationReject(thisCard, "No cards in opponent hand");
+            return false;
+        }
+
+        return true;
+    }
 }
