@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 221eed23a34b77345893e389424b4cec, type: 3}
   m_Name: IncreaseDrain_IfDefenseAboveX_CreatureSO
   m_EditorClassIdentifier: 
-  defenseThreshold: 10
-  drainIncrease: 5
+  abilityDescription: Buff drain +{drainIncrease} if this creature's defense is greater
+    than {defenseThreshold}
+  defenseThreshold: 45
+  drainIncrease: 2

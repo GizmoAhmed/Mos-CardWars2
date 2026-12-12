@@ -26,7 +26,26 @@ public class IncreaseDrain_IfDefenseAboveX_Creature : ActiveAbilitySO
         PlayerStats player = thisCard.Ext_GetOwningPlayerStats();
         
         player.UpdateDrain(amount: drainIncrease, increase: true);
-        // player.drain += drainIncrease;
-        // AnimateAbilityExecute(thisCard);
+    }
+    
+    public override bool ValidateAbility(GameObject thisCard)
+    {
+        if (!base.ValidateAbility(thisCard))
+        {
+            return false; // base checks fail
+        }
+        
+        CreatureStats creature = thisCard.GetComponent<CreatureStats>();
+        
+        int def = creature.defense;
+
+        // didn't meet threshold
+        if (def <= defenseThreshold)
+        {
+            FloatCustomText_FromValidationReject(thisCard, "Total defense not enough");
+            return false;
+        }
+
+        return true;
     }
 }

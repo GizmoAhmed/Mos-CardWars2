@@ -9,10 +9,10 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "DivideDefense_OfHighDefenseOppCreatures_Creature", 
-    menuName = "Abilities/Creature/DivideDefense_OfHighDefenseOppCreatures_Creature")]
+    menuName = "Abilities/Creature/Defense/DivideDefense_OfHighDefenseOppCreatures_Creature")]
 public class DivideDefense_OfHighDefenseOppCreatures_Creature : ActiveAbilitySO
 {
-    [Tooltip("Opp creature that have defense <= to this, get effected")]
+    [Tooltip("Opp creature that have defense >= to this, get effected")]
     public int defenseThreshold;
         
     public override void ExecuteAbility(GameObject thisCard, AbilityEventData eventData)

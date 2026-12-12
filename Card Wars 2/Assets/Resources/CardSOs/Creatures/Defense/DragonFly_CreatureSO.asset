@@ -10,18 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47b3e7333928459cbd56bcb6d380f0d1, type: 3}
-  m_Name: Warlock_Creature
+  m_Name: DragonFly_CreatureSO
   m_EditorClassIdentifier: 
-  cardName: WARLOCK
-  mainImage: {fileID: 21300000, guid: b0dd561969f28fc41b1934033ddeb978, type: 3}
-  soul: 2
-  abilityDescription: 
+  cardName: Dragon Fly
+  mainImage: {fileID: 1013903845, guid: c66a0bc9a081a6c4aa0d382f7b67105f, type: 3}
+  soul: 3
   burnCost: 2
   burnReturn: 3
   ability: {fileID: 11400000, guid: f87a1c3ae60cf9547a945aa55174fd8c, type: 2}
   cardRarity: 0
+  abilityCost: 4
+  attack: 0
+  defense: 8
   element: 1
   elementSprite: {fileID: 21300000, guid: 721a34d7fd8f8be4cb12e322feff275d, type: 3}
-  abilityCost: 3
-  attack: 0
-  defense: 10

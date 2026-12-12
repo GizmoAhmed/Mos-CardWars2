@@ -9,7 +9,7 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "DoubleSoulUse_OnRandomOppCard_Creature", 
-    menuName = "Abilities/Creature/DoubleSoulUse_OnRandomOppCard_Creature")]
+    menuName = "Abilities/Creature/Soul/DoubleSoulUse_OnRandomOppCard_Creature")]
 public class DoubleSoulUse_OnRandomOppCard_Creature : ActiveAbilitySO
 {
     // TODO: Add your ability parameters here
