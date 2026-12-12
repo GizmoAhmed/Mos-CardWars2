@@ -24,6 +24,8 @@ namespace PlayerStuff
 
         public int creatureActivationsThisTurn;
 
+        public int soulUpgradesThisTurn;
+
         [Header("Burn Tracking")]
         public int fieldBurnsThisTurn;
         public int handBurnsThisTurn;
@@ -95,6 +97,12 @@ namespace PlayerStuff
                 $"<color=cyan>IncrementCreatureActivation</color> on {card.name}: " +
                 $"Total floops this turn = {creatureActivationsThisTurn}"
             );
+        }
+
+        [Server]
+        public void Server_IncrementSoulUpgrades(int newMaxSoul)
+        {
+            soulUpgradesThisTurn++;
         }
 
         [Server]
@@ -170,6 +178,7 @@ namespace PlayerStuff
             creatureActivationsThisTurn = 0;
             fieldBurnsThisTurn = 0;
             handBurnsThisTurn = 0;
+            soulUpgradesThisTurn = 0;
 
             // temp stats
             PlayerStats playerStats = GetComponent<PlayerStats>();

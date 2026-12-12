@@ -130,9 +130,11 @@ namespace PlayerStuff
             {
                 maxSoul += amount;
                 currentSoul += amount;
-
-                // broadcast to all AnySoulUpgrade listeners that an upgrade happened.
-                // GlobalBroadCastSoulUpgrade(soulAmount: amount);
+                
+                GlobalBroadCast_MaxSoulUpgrade();
+                
+                // track soul upgrades for this turn
+                GetComponent<PlayerCardTracker>().Server_IncrementSoulUpgrades(newMaxSoul: maxSoul);
             }
             else
             {
@@ -141,11 +143,6 @@ namespace PlayerStuff
             }
 
             GlobalBroadCastSoulAdjust(oldCurrent: oldCurrentSoul, oldMax: oldMaxSoul);
-
-            if (increase) // broadcast just a postive upgrade
-            {
-                GlobalBroadCast_MaxSoulUpgrade();
-            }
         }
 
         private void GlobalBroadCastSoulAdjust(int oldCurrent, int oldMax)
