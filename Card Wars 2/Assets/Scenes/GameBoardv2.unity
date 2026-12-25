@@ -10427,7 +10427,7 @@ PrefabInstance:
       objectReference: {fileID: 1243263642205161095, guid: b1efdd37bf1fd294ebafc7890a269737, type: 3}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: debugMode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: drawModal
@@ -13240,19 +13240,15 @@ MonoBehaviour:
   syncMode: 0
   syncInterval: 0
   debugDeck:
-  - {fileID: 11400000, guid: 1f88c3c381561a241a5771ece40f142d, type: 2}
+  - {fileID: 11400000, guid: 9ca264ec965bd1d4aa68d563cd888f3d, type: 2}
   - {fileID: 11400000, guid: 4eac58638f5adfb42abd55c4a3de5968, type: 2}
-  - {fileID: 11400000, guid: 4f95d3746051d4947a3af59493c3450a, type: 2}
-  - {fileID: 11400000, guid: cdb8021bb4dee4f45a0cc3032305a523, type: 2}
-  - {fileID: 11400000, guid: b219a1ad426ba37488d99279652f4123, type: 2}
-  - {fileID: 11400000, guid: 19d6b7c72f135b643afe4b12769fb486, type: 2}
-  - {fileID: 11400000, guid: 77c9825ae69059b45b636a78d78270c5, type: 2}
-  - {fileID: 11400000, guid: 7c06dd9340b31734d986408bc33b0dc6, type: 2}
-  - {fileID: 11400000, guid: e54f6f927ff129642ac686865fdf2e27, type: 2}
-  - {fileID: 11400000, guid: 355b6ac6ce6a62e4dac545f063a5da31, type: 2}
-  - {fileID: 11400000, guid: 3a5097feda815ef42a4381864e69368e, type: 2}
-  - {fileID: 11400000, guid: 9d0c584b1f2ed224da136bc269821a37, type: 2}
-  - {fileID: 11400000, guid: 2726c3b5ebe23454e8e9f69ca2449a8a, type: 2}
+  - {fileID: 11400000, guid: 8d80d28c7163de84f9dc2bc03ae0d88e, type: 2}
+  - {fileID: 11400000, guid: 32d5206f849214840afc858043f7cc3e, type: 2}
+  - {fileID: 11400000, guid: 32d5206f849214840afc858043f7cc3e, type: 2}
+  - {fileID: 11400000, guid: 620791cd636868e4791acf1e1c003ce5, type: 2}
+  - {fileID: 11400000, guid: 620791cd636868e4791acf1e1c003ce5, type: 2}
+  - {fileID: 11400000, guid: af40b07ea0cfd524b900537f3305c340, type: 2}
+  - {fileID: 11400000, guid: af40b07ea0cfd524b900537f3305c340, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0

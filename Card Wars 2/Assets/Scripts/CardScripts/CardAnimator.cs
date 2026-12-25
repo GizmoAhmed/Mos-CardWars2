@@ -89,20 +89,16 @@ namespace CardScripts
         [ClientRpc] // jiggle on both clients
         private void RpcJiggleCard()
         {
-            transform.DOKill();
+            DOTween.Complete(this);   // if a jiggle is still running, finish it so the card is back at rest first
 
-            // Sequence for jiggle animation
-            Sequence jiggleSequence = DOTween.Sequence();
-
-            jiggleSequence.Append(_rectTransform.DOShakeAnchorPos(
-                duration: 0.5f,
-                strength: 6f,
-                vibrato: 10,
-                randomness: 90,
-                snapping: false,
-                fadeOut: true));
-
-            // Debug.Log($"<color=green>{this}</color> on {gameObject.name} just jiggled");
+            _rectTransform.DOShakeRotation(
+                    duration: 0.5f,
+                    strength: new Vector3(0f, 0f, 4f),   // degrees, around Z for UI
+                    vibrato: 10,
+                    randomness: 90,
+                    fadeOut: true)
+                .SetId(this)
+                .SetLink(gameObject);
         }
 
         public void PopTextAnimate(Transform target, bool isBuff = true)
