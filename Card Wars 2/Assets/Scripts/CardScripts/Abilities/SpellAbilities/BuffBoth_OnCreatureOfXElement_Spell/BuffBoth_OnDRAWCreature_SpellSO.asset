@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BuffBoth_OnDRAWCreature_SpellSO
   m_EditorClassIdentifier: 
   abilityDescription: Strengthen (+{strengthen}) and fortify (+{fortify}) any creature
-    of {elementRequirement} element
+    of PURPLE element
   castRequirementType: 2
   castSide: 0
   strengthen: 3

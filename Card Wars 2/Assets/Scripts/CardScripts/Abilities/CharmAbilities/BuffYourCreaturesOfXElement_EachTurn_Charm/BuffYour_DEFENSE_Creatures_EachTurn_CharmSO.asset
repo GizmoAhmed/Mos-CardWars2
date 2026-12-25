@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BuffYour_DEFENSE_Creatures_EachTurn_CharmSO
   m_EditorClassIdentifier: 
   abilityDescription: Each turn, strengthen (+{strength}) and fortify (+{defense})
-    all your on field creatures that are of the {elementToBuff} element
+    all your on field creatures that are of the BLUE element
   eventsThatTriggerThisAbility: 01000000
   isExecutableOnPlaced: 0
   elementToBuff: 1
