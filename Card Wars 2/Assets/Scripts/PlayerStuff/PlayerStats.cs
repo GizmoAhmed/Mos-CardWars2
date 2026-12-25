@@ -43,9 +43,10 @@ namespace PlayerStuff
 
         [Header("Health")] [SyncVar(hook = nameof(Hook_HealthUpdate))]
         public int health;
-
+        
         [SyncVar(hook = nameof(Hook_DrainUpdate_ClientUI))]
         public int drain;
+        public int startingDrain; // set by game manager and reset to at the end of each turn
 
         [Header("Rounds Won")] [SyncVar(hook = nameof(RoundsWonUpdate))]
         public int roundsWon;
@@ -390,6 +391,11 @@ namespace PlayerStuff
             int change = increase ? amount : -amount;
             
             drain += change;
+        }
+
+        public void ResetDrain()
+        {
+            drain = startingDrain;
         }
 
         /// <summary>

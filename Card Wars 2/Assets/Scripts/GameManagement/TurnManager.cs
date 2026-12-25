@@ -17,9 +17,13 @@ public class TurnManager : NetworkBehaviour
 
     [SyncVar(hook = nameof(OnTurnChanged))]
     public int currentTurn = -1;
+    
+    [Tooltip("Turns (both players act) before the opening player switches")]
+    [Min(1), SerializeField] private int turnsBeforeSwitch = 3;
 
-    [SyncVar] private int _lastPlayed;
-
+    private int _firstActor;     // 0 or 1: who opens each turn in the current block
+    private int _turnsInBlock;   // turns completed in the current block
+    
     [SyncVar] private int _readyHit = 0;
 
     public GameObject turnObj;
@@ -50,8 +54,7 @@ public class TurnManager : NetworkBehaviour
         if (turnUI != null)
             turnUI.text = "TURN: " + newValue;
     }
-
-
+    
     /// <summary>
     /// True for enable, false for disable
     /// </summary>
@@ -77,18 +80,31 @@ public class TurnManager : NetworkBehaviour
     [Server]
     public void StartGame()
     {
-        DisablePlayer(gameManager.Player1, whoFirst);
-        DisablePlayer(gameManager.Player2, !whoFirst);
-        
-        // Player1 acts first when whoFirst is true, so the other player is next
-        int firstIndex = whoFirst ? 0 : 1;
-        UpdateNextUp(1 - firstIndex); // update ui
+        _firstActor = whoFirst ? 0 : 1;
+        _turnsInBlock = 0;
 
         currentTurn = 1;
         turnUI.text = "TURN: " + currentTurn;
-        
+
         _player0Stats = gameManager.Player1.identity.GetComponent<PlayerStats>();
         _player1Stats = gameManager.Player2.identity.GetComponent<PlayerStats>();
+
+        OpenTurn();
+    }
+    
+    [Server]
+    private void OpenTurn()
+    {
+        DisablePlayer(gameManager.Player1, _firstActor == 0);
+        DisablePlayer(gameManager.Player2, _firstActor == 1);
+        UpdateNextUp(NextTurnOpener());
+    }
+
+    /// <summary>Who opens the turn after the current one (only differs from the current opener on a block's last turn)</summary>
+    private int NextTurnOpener()
+    {
+        bool lastTurnOfBlock = _turnsInBlock + 1 >= turnsBeforeSwitch;
+        return lastTurnOfBlock ? 1 - _firstActor : _firstActor;
     }
 
     public void PlayerReady(NetworkConnectionToClient net)
@@ -104,8 +120,7 @@ public class TurnManager : NetworkBehaviour
             DisablePlayer(gameManager.playersConnections[currentIndex], false);
             DisablePlayer(gameManager.playersConnections[otherIndex], true);
             
-            // otherIndex is acting now, and also opens the next turn, so they're "next up" again
-            UpdateNextUp(otherIndex);
+            UpdateNextUp(NextTurnOpener());
         }
         else // both players went, swap phase
         {
@@ -136,11 +151,15 @@ public class TurnManager : NetworkBehaviour
         nextUpUI.text = isYou ? "YOU" : "THEM";
     }
     
+    /// <summary>
+    /// Swap Phase happens when both players hit ready.
+    /// It is essentially the end of a single 'exchange'
+    ///
+    /// Health is drained and score is checked for winners
+    /// </summary>
     [Server]
     private void SwapPhase()
     {
-        _lastPlayed = gameManager.Player1.identity.GetComponent<Player>().myTurn ? 0 : 1;
-
         // disable both players
         /*DisablePlayer(gameManager.Player1, false);
         DisablePlayer(gameManager.Player2, false);*/
@@ -163,8 +182,8 @@ public class TurnManager : NetworkBehaviour
         }
         else // continue play
         {
-            ContinuePlay();
-            // Invoke(nameof(ContinuePlay), .2f); 
+            // ContinuePlay();
+            Invoke(nameof(ContinuePlay), .2f); 
         }
     }
 
@@ -239,21 +258,19 @@ public class TurnManager : NetworkBehaviour
     [Server]
     public void ContinuePlay()
     {
-        currentTurn++;
-
-        if (_lastPlayed == 0)
-        {
-            DisablePlayer(gameManager.Player1, true);
-            DisablePlayer(gameManager.Player2, false);
-        }
-        else
-        {
-            DisablePlayer(gameManager.Player1, false);
-            DisablePlayer(gameManager.Player2, true);
-        }
+        _player0Stats.ResetDrain();
+        _player1Stats.ResetDrain();
         
-        // _lastPlayed opens the new turn, so the other player is next
-        UpdateNextUp(1 - _lastPlayed);
+        currentTurn++;
+        _turnsInBlock++;
+
+        if (_turnsInBlock >= turnsBeforeSwitch)   // block finished: the other player opens now
+        {
+            _firstActor = 1 - _firstActor;
+            _turnsInBlock = 0;
+        }
+
+        OpenTurn();
     }
 
     /// <summary>

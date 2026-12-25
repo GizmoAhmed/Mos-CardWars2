@@ -198,6 +198,9 @@ namespace GameManagement
             _stats1.drain = drain;
             _stats2.drain = drain;
 
+            _stats1.startingDrain = drain;
+            _stats2.startingDrain = drain;
+
             _stats1.upgradeCost = upgradeCost;
             _stats2.upgradeCost = upgradeCost;
 
