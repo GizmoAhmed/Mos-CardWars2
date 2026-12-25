@@ -1,3 +1,4 @@
+using System;
 using AbilityEvents;
 using CardScripts.Abilities;
 using CardScripts.CardStatss;
@@ -29,7 +30,14 @@ public class DrawCreatureCastOn_DrawnWithExtraSoul_Spell : CastAbilitySO
             drawToThisPlayer: thisCard.Ext_GetOwningPlayerStats() 
         ); 
         
+        // the soul use of a drawn building is whatever it's drawn with, it doesn't see or care what it is on the field. Account for that here:
+        int baseSoul = dupeCreature.GetComponent<CardStats>().soulUse;
+        int soulPresentOnField = creatureOnTile.GetComponent<CardStats>().soulUse;
+
+        int add = Math.Max(0,soulPresentOnField - baseSoul);
+        
+        // add extra soul
         CardStats stats = dupeCreature.GetComponent<CardStats>();
-        stats.UpdateSyncSoulToPlayer(extraSoul);
+        stats.UpdateSyncSoulToPlayer(extraSoul + add); // when animated and spawned at the same time, things get weird
     }
 }
