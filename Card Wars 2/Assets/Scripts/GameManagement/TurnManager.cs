@@ -97,14 +97,20 @@ public class TurnManager : NetworkBehaviour
     {
         DisablePlayer(gameManager.Player1, _firstActor == 0);
         DisablePlayer(gameManager.Player2, _firstActor == 1);
-        UpdateNextUp(NextTurnOpener());
+        UpdateTurnsLeft();
     }
 
-    /// <summary>Who opens the turn after the current one (only differs from the current opener on a block's last turn)</summary>
-    private int NextTurnOpener()
+    [Server]
+    private void UpdateTurnsLeft()
     {
-        bool lastTurnOfBlock = _turnsInBlock + 1 >= turnsBeforeSwitch;
-        return lastTurnOfBlock ? 1 - _firstActor : _firstActor;
+        // includes the turn in progress: 3, 2, 1 across a 3-turn block
+        Rpc_UpdateTurnsLeft(turnsBeforeSwitch - _turnsInBlock);
+    }
+
+    [ClientRpc]
+    private void Rpc_UpdateTurnsLeft(int turnsLeft)
+    {
+        nextUpUI.text = turnsLeft == 1 ? "FINAL TURN" : $"TURNS LEFT: {turnsLeft}";
     }
 
     public void PlayerReady(NetworkConnectionToClient net)
@@ -119,36 +125,12 @@ public class TurnManager : NetworkBehaviour
             // disable current player, enable the other
             DisablePlayer(gameManager.playersConnections[currentIndex], false);
             DisablePlayer(gameManager.playersConnections[otherIndex], true);
-            
-            UpdateNextUp(NextTurnOpener());
         }
         else // both players went, swap phase
         {
             SwapPhase();
             _readyHit = 0;
         }
-    }
-
-    /// <summary>
-    /// Tells each player who acts after the player currently acting, relative to themselves.
-    /// </summary>
-    [Server]
-    private void UpdateNextUp(int nextPlayerIndex)
-    {
-        for (int i = 0; i < 2; i++)
-        {
-            TargetUpdateNextUpUI(ConnectionFor(i), isYou: i == nextPlayerIndex);
-        }
-    }
-
-    private NetworkConnectionToClient ConnectionFor(int playerIndex)
-        => playerIndex == 0 ? gameManager.Player1 : gameManager.Player2;
-
-    [TargetRpc]
-    private void TargetUpdateNextUpUI(NetworkConnectionToClient target, bool isYou)
-    {
-        if (nextUpUI == null) return;
-        nextUpUI.text = isYou ? "YOU" : "THEM";
     }
     
     /// <summary>
