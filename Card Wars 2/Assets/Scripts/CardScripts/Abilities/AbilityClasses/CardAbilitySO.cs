@@ -256,15 +256,18 @@ namespace CardScripts.Abilities
             SpellStats randomSpell = GetRandomSpellInHand(card);
 
             if (randomSpell == null) return;
-
-            int currentUses = randomSpell.uses;
+            
+            // int currentUses = randomSpell.uses;
+            // Uses base uses set in the data ↓ instead of current ↑
+            SpellDataSO spellData = randomSpell.cardData as SpellDataSO;
+            int baseUses = spellData.uses;
             
             /*
              Claude says: Adding 99 before dividing by 100 rounds any remainder up, so 1 × 50 is 149 / 100 = 1. 
              I'd use this form, since it can't have float rounding surprises. 
              It also takes away the need for Math.Ceiling
              */
-            int increase = (currentUses * percentage + 99) / 100;
+            int increase = (baseUses * percentage + 99) / 100;
         
             randomSpell.UpdateConsumableUses(amount: increase, increase: true, source: card.transform);
         }
