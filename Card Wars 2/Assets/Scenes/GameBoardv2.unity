@@ -10415,7 +10415,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: maxMagic
-      value: 10
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: runeCard
@@ -10427,7 +10427,7 @@ PrefabInstance:
       objectReference: {fileID: 1243263642205161095, guid: b1efdd37bf1fd294ebafc7890a269737, type: 3}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: debugMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: drawModal
@@ -13243,28 +13243,25 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ca264ec965bd1d4aa68d563cd888f3d, type: 2}
   - {fileID: 11400000, guid: 4eac58638f5adfb42abd55c4a3de5968, type: 2}
   - {fileID: 11400000, guid: 8d80d28c7163de84f9dc2bc03ae0d88e, type: 2}
+  - {fileID: 11400000, guid: 32d5206f849214840afc858043f7cc3e, type: 2}
   - {fileID: 11400000, guid: 16db91d45bd285c44b909610f9359b5a, type: 2}
   - {fileID: 11400000, guid: 431d37ba1f503d84d86ae1f813b61fa9, type: 2}
-  - {fileID: 11400000, guid: 32d5206f849214840afc858043f7cc3e, type: 2}
   - {fileID: 11400000, guid: 95c87cf645eb3ab459d8e8f447befb24, type: 2}
-  - {fileID: 11400000, guid: 86e83286f09be01469cfe39aa476eb52, type: 2}
-  - {fileID: 11400000, guid: 134fe0cbdac16cc449dca3276067c915, type: 2}
-  - {fileID: 11400000, guid: 8528d6de0d2627943b6d55477b21783c, type: 2}
-  - {fileID: 11400000, guid: 9103be960578c464bb5163b67a1a1cb9, type: 2}
-  - {fileID: 11400000, guid: f07f67a0a94437b4b996c24f73346e9b, type: 2}
+  - {fileID: 11400000, guid: 9f85ecc9085b07c40857260cc3bd741e, type: 2}
+  - {fileID: 11400000, guid: 0c075741212f8b1408753301b59a4f15, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0
     weight: 120
     burnReturnMultiplier: 1
   - rarity: 1
-    weight: 35
+    weight: 40
     burnReturnMultiplier: 1.5
   - rarity: 2
-    weight: 3
+    weight: 4
     burnReturnMultiplier: 2
   - rarity: 3
-    weight: 0.5
+    weight: 1
     burnReturnMultiplier: 3.5
   creatureCard: {fileID: 7310339964073049012, guid: 9d3772c294006ba4e9127c29add652c2, type: 3}
   buildingCard: {fileID: 259850269640685191, guid: 3371297d479866e4cb9964262e868d5b, type: 3}

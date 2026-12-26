@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Emissary_CreatureSO
   m_EditorClassIdentifier: 
   cardName: EMISSARY
-  mainImage: {fileID: 21300000, guid: 10eedfa159c5ee541b8ab00043385f06, type: 3}
+  mainImage: {fileID: 1008089750, guid: 10eedfa159c5ee541b8ab00043385f06, type: 3}
   soul: 4
   burnCost: 2
   burnReturn: 3

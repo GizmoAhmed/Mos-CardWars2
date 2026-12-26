@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Vault_Building
   m_EditorClassIdentifier: 
   cardName: VAULT
-  mainImage: {fileID: 21300000, guid: 4f8af2284da60ce4690f93aeb8246e75, type: 3}
+  mainImage: {fileID: 771856478, guid: 4f8af2284da60ce4690f93aeb8246e75, type: 3}
   soul: 2
-  abilityDescription: 
   burnCost: 2
+  burnReturn: 3
   ability: {fileID: 11400000, guid: c590e485979eb1b4fbee5b4cfaa15e5e, type: 2}
+  cardRarity: 0
