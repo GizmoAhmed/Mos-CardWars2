@@ -11,13 +11,13 @@ namespace CardScripts.CardMovements
     {
         protected override bool ValidPlacement(Tile tile)
         {
+            if (!(tile is CharmTile charmTile)) // has to be middle tile
+                return false;
+            
             // if can't get passed global checks, abort
             if (!base.ValidPlacement(tile))
                 return false;
-
-            if (!(tile is CharmTile charmTile)) // has to be middle tile
-                return false;
-
+            
             // return true if one of your own tile, the close ones
             return charmTile.clientTileOwner;
         }
