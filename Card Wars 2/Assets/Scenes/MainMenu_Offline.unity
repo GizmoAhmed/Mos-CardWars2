@@ -157,7 +157,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -658, y: -516}
+  m_AnchoredPosition: {x: -649, y: 500}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &47127544
@@ -2542,6 +2542,7 @@ GameObject:
   - component: {fileID: 1424736990}
   - component: {fileID: 1424736989}
   - component: {fileID: 1424736988}
+  - component: {fileID: 1424736991}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -2603,7 +2604,7 @@ MonoBehaviour:
   evaluationMethod: 0
   evaluationInterval: 3
   timeInterpolationGui: 0
-  showRoomGUI: 1
+  showRoomGUI: 0
   minPlayers: 1
   roomPlayerPrefab: {fileID: 2186097470113761473, guid: 4a4cd53e70d999d41b0444c67f04ad27, type: 3}
   RoomScene: Assets/Scenes/Lobby.unity
@@ -2645,7 +2646,7 @@ Transform:
   m_GameObject: {fileID: 1424736983}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2728,6 +2729,18 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   secretHandshake: -568801491145544900
+--- !u!114 &1424736991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424736983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8090f955e4669f4798d307516c77390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1431997463
 GameObject:
   m_ObjectHideFlags: 0
