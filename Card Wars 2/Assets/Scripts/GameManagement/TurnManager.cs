@@ -110,7 +110,7 @@ public class TurnManager : NetworkBehaviour
     [ClientRpc]
     private void Rpc_UpdateTurnsLeft(int turnsLeft)
     {
-        nextUpUI.text = turnsLeft == 1 ? "FINAL TURN" : $"TURNS LEFT: {turnsLeft}";
+        nextUpUI.text = turnsLeft == 1 ? "FINAL TURN" : $"CHECKING SCORE IN: {turnsLeft}";
     }
 
     public void PlayerReady(NetworkConnectionToClient net)
