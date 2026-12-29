@@ -331,9 +331,10 @@ namespace PlayerStuff
             health -= drain;
         }
 
+        [Server]
         public void AddPlayerScore(int amount)
         {
-            if (!isServer) return;
+            // if (!isServer) return;
             playerTotalScore += amount;
         }
 

@@ -156,7 +156,7 @@ public class TurnManager : NetworkBehaviour
         
         Server_EndOfTurnReset_BothPlayers();
         
-        bool gameWinnerDecided = CheckScore();
+        /*bool gameWinnerDecided = CheckScore();
         
         if (gameWinnerDecided)
         {
@@ -166,7 +166,9 @@ public class TurnManager : NetworkBehaviour
         {
             // ContinuePlay();
             Invoke(nameof(ContinuePlay), .2f); 
-        }
+        }*/
+        
+        Invoke(nameof(ContinuePlay), .4f); 
     }
 
     [Server]
@@ -246,8 +248,21 @@ public class TurnManager : NetworkBehaviour
         currentTurn++;
         _turnsInBlock++;
 
-        if (_turnsInBlock >= turnsBeforeSwitch)   // block finished: the other player opens now
+        // block finished: the other player opens now
+        // but first, check score
+        if (_turnsInBlock >= turnsBeforeSwitch)   
         {
+            bool gameWinnerDecided = CheckScore();
+
+            if (gameWinnerDecided)
+            {
+                // games over
+            }
+            else
+            {
+                // if the player one the round or something, increase drain, idk I haven't made it there yet 
+            }
+
             _firstActor = 1 - _firstActor;
             _turnsInBlock = 0;
         }

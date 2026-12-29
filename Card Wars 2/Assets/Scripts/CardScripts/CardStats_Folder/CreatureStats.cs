@@ -169,7 +169,12 @@ namespace CardScripts.CardStatss
 
             CallAnim_ToFloatStatText(amount, buff,new Color32(255,77,121, 255));
             RpcPopTextAnimate(AnimTarget.Strength, buff);
-            score = strength + defense;
+            
+            ContributeCreatureScore_ToPlayer(
+                oldScore: score,                // pass current score as old
+                newScore: strength + defense);  // pass new score as strength + defense after stat update
+            
+            score = strength + defense; // then update score
 
             if (source != null) // source was passed, use it to draw line
             {
@@ -243,7 +248,12 @@ namespace CardScripts.CardStatss
 
             CallAnim_ToFloatStatText(amount, buff,new Color32(48, 168, 165, 255));
             RpcPopTextAnimate(AnimTarget.Defense, buff);
-            score = strength + defense;
+            
+            ContributeCreatureScore_ToPlayer(
+                oldScore: score,                // pass current score as old
+                newScore: strength + defense);  // pass new score as strength + defense after stat update
+            
+            score = strength + defense; // then update score
             
             if (source != null) // source was passed, use it to draw line
             {
@@ -296,17 +306,17 @@ namespace CardScripts.CardStatss
         {
             _creatureDisplay.UpdateUIStrength(newStrength);
 
-            ContributeCreatureScore();
+            // ContributeCreatureScore();
         }
 
         public void Hook_UpdateCreatureDefense(int oldDefense, int newDefense)
         {
             _creatureDisplay.UpdateCardUIDefense(newDefense);
 
-            ContributeCreatureScore();
+            // ContributeCreatureScore();
         }
 
-        private void ContributeCreatureScore()
+        private void ContributeCreatureScore_ToPlayer(int oldScore, int newScore)
         {
             CreatureMovement move = GetComponent<CreatureMovement>();
 
@@ -314,8 +324,8 @@ namespace CardScripts.CardStatss
             // DISCARD: discard says to refresh stats, so don't mess with player score when resetting via discard since they are not on the board anymore
             if (move.cardState == CardMovement.CardState.Field)
             {
-                int oldScore = score;
-                int newScore = strength + defense;
+                /*int oldScore = score;
+                int newScore = strength + defense;*/
 
                 int diffScore = newScore - oldScore;
 
