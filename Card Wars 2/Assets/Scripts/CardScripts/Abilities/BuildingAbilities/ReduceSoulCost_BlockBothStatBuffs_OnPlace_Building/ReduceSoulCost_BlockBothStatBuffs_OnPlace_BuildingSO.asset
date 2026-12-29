@@ -16,4 +16,4 @@ MonoBehaviour:
     cannot buff
   eventsThatTriggerThisAbility: 64000000
   isExecutableOnPlaced: 1
-  soulReduction: 3
+  soulReduction: 4

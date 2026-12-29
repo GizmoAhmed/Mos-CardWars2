@@ -16,4 +16,4 @@ MonoBehaviour:
     destroy, that creature '
   castRequirementType: 2
   castSide: 0
-  chance: 1
+  chance: 50
