@@ -15,4 +15,4 @@ MonoBehaviour:
   abilityDescription: '{chance}% to draw a copy of a card that was just drawn'
   eventsThatTriggerThisAbility: 02000000
   isExecutableOnPlaced: 0
-  chance: 35
+  chance: 40

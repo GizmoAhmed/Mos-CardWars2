@@ -11339,7 +11339,7 @@ PrefabInstance:
       objectReference: {fileID: 1243263642205161095, guid: b1efdd37bf1fd294ebafc7890a269737, type: 3}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: debugMode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2739844181942296115, guid: 78cc5711dc9d3c8468d61b5d24b5e91b, type: 3}
       propertyPath: drawModal
@@ -14326,18 +14326,11 @@ MonoBehaviour:
   syncInterval: 0
   debugDeck:
   - {fileID: 11400000, guid: 9ca264ec965bd1d4aa68d563cd888f3d, type: 2}
-  - {fileID: 11400000, guid: 4eac58638f5adfb42abd55c4a3de5968, type: 2}
-  - {fileID: 11400000, guid: 8d80d28c7163de84f9dc2bc03ae0d88e, type: 2}
-  - {fileID: 11400000, guid: 7fc801fc1133b364a978b27c5d46b3e2, type: 2}
-  - {fileID: 11400000, guid: 32d5206f849214840afc858043f7cc3e, type: 2}
-  - {fileID: 11400000, guid: 16db91d45bd285c44b909610f9359b5a, type: 2}
-  - {fileID: 11400000, guid: 431d37ba1f503d84d86ae1f813b61fa9, type: 2}
-  - {fileID: 11400000, guid: 00ce92aec67475144984ab7776d7b6ce, type: 2}
-  - {fileID: 11400000, guid: 069b5476c332ee847b896dea9d764600, type: 2}
-  - {fileID: 11400000, guid: de98d0dee3d8ac840a364382fa815817, type: 2}
-  - {fileID: 11400000, guid: c0fe89340e2cbf24cae16482d6e443ef, type: 2}
-  - {fileID: 11400000, guid: 86e83286f09be01469cfe39aa476eb52, type: 2}
-  - {fileID: 11400000, guid: 9103be960578c464bb5163b67a1a1cb9, type: 2}
+  - {fileID: 11400000, guid: 4d551bd3f8ee63d41ae4ca2a67cba843, type: 2}
+  - {fileID: 11400000, guid: 9d9373682cc161f42a5e47c0b1aa7fe4, type: 2}
+  - {fileID: 11400000, guid: 81e16ca940190cd43bb2028c5f8f012d, type: 2}
+  - {fileID: 11400000, guid: 0fadcee3f9184eb4aaf2684ba4b67689, type: 2}
+  - {fileID: 11400000, guid: b0ffb05eca8393f458a9795e6aec8f5d, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0

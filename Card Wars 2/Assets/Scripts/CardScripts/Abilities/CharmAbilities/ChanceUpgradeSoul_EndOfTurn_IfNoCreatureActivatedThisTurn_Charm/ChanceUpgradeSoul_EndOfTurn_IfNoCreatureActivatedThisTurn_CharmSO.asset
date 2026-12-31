@@ -17,4 +17,4 @@ MonoBehaviour:
   eventsThatTriggerThisAbility: 01000000
   isExecutableOnPlaced: 0
   soulUpgradeAmount: 1
-  chanceToHit: 35
+  chanceToHit: 40

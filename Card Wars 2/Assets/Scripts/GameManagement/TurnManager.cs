@@ -95,8 +95,11 @@ public class TurnManager : NetworkBehaviour
     [Server]
     private void OpenTurn()
     {
+        GlobalBroadcastTurnStart();
+
         DisablePlayer(gameManager.Player1, _firstActor == 0);
         DisablePlayer(gameManager.Player2, _firstActor == 1);
+        
         UpdateTurnsLeft();
     }
 
@@ -128,7 +131,7 @@ public class TurnManager : NetworkBehaviour
         }
         else // both players went, swap phase
         {
-            SwapPhase();
+            EndTurn();
             _readyHit = 0;
         }
     }
@@ -140,7 +143,7 @@ public class TurnManager : NetworkBehaviour
     /// Health is drained and score is checked for winners
     /// </summary>
     [Server]
-    private void SwapPhase()
+    private void EndTurn()
     {
         // disable both players
         /*DisablePlayer(gameManager.Player1, false);
@@ -156,19 +159,7 @@ public class TurnManager : NetworkBehaviour
         
         Server_EndOfTurnReset_BothPlayers();
         
-        /*bool gameWinnerDecided = CheckScore();
-        
-        if (gameWinnerDecided)
-        {
-            // don't continue play
-        }
-        else // continue play
-        {
-            // ContinuePlay();
-            Invoke(nameof(ContinuePlay), .2f); 
-        }*/
-        
-        Invoke(nameof(ContinuePlay), .4f); 
+        Invoke(nameof(NextTurn), .8f);
     }
 
     [Server]
@@ -220,6 +211,26 @@ public class TurnManager : NetworkBehaviour
         => stats == _player0Stats ? gameManager.Player1 : gameManager.Player2;
     
     [Server]
+    private void GlobalBroadcastTurnStart()
+    {
+        if (GlobalAbilityEventManager.GlobalAbilityManagerInstance != null)
+        {
+            AbilityEventData turnStartData = new AbilityEventData
+            (
+                AbilityEventType.AnyTurnStart
+            );
+
+            // tell event manager to tell everyone (that cares) that the turn ended
+            GlobalAbilityEventManager.GlobalAbilityManagerInstance
+                .TriggerEvents_ForAllSubscribersOfType(turnStartData);
+        }
+        else
+        {
+            Debug.LogError($"{gameObject.name} couldn't find the ability event manager");
+        }
+    }
+    
+    [Server]
     private void GlobalBroadcastTurnEnd()
     {
         if (GlobalAbilityEventManager.GlobalAbilityManagerInstance != null)
@@ -240,7 +251,7 @@ public class TurnManager : NetworkBehaviour
     }
 
     [Server]
-    public void ContinuePlay()
+    public void NextTurn()
     {
         _player0Stats.ResetDrain();
         _player1Stats.ResetDrain();

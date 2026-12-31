@@ -27,7 +27,7 @@ namespace Extensions
             }
 
             Tile thisTile = LogicalTileOf(card);
-            
+
             if (thisTile == null)
             {
                 Debug.LogError(card.name + " has no Tile attached");
@@ -35,9 +35,13 @@ namespace Extensions
 
             return thisTile;
         }
-        
-        private static MiddleTile LogicalTileOf(GameObject card) =>
-            card.GetComponent<CardMovement>().GetLogicalTile() as MiddleTile;
+
+        private static Tile LogicalTileOf(GameObject card)
+        {
+            CardMovement cardMove = card.GetComponent<CardMovement>();
+            Tile tile = cardMove.GetLogicalTile();
+            return tile;
+        }
 
         public static MiddleTile Ext_GetOppLeftmostTile(this GameObject card) =>
             TileManager.Instance.GetOpponentLeftmostTile(LogicalTileOf(card).serverPlayerSide);
@@ -54,6 +58,7 @@ namespace Extensions
             {
                 return TileManager.Instance.GetLeftAdjacentTile(thisTile);
             }
+
             if (rightORleft == "right")
             {
                 return TileManager.Instance.GetRightAdjacentTile(thisTile);
@@ -82,25 +87,28 @@ namespace Extensions
 
         public static List<MiddleTile> Ext_GetTilesAdjacentToThisCard(this GameObject card)
         {
-            MiddleTile thisTile = LogicalTileOf(card);
-            
+            MiddleTile thisTile = LogicalTileOf(card) as MiddleTile;
+
             return TileManager.Instance.GetAdjacentTiles
                 (thisTile.row, thisTile.column, thisTile.serverPlayerSide);
         }
 
         public static List<MiddleTile> Ext_GetTilesDiagonalToThisCard(this GameObject card)
         {
-            MiddleTile thisTile = LogicalTileOf(card);
+            MiddleTile thisTile = LogicalTileOf(card) as MiddleTile;
 
             return TileManager.Instance.GetDiagonalTiles(thisTile.serverPlayerSide, thisTile.column);
         }
-        
+
         public static List<MiddleTile> Ext_GetAllMiddleTiles(this GameObject card) =>
             TileManager.Instance.GetAllMiddleTiles();
 
-        public static List<MiddleTile> Ext_GetOwnMiddleTiles(this GameObject card) =>
-            TileManager.Instance.GetMiddleTilesForSide(LogicalTileOf(card).serverPlayerSide);
-
+        public static List<MiddleTile> Ext_GetOwnMiddleTiles(this GameObject card)
+        {
+            CardMovement cardMove = card.GetComponent<CardMovement>();
+            return TileManager.Instance.GetMiddleTilesForSide(cardMove.logicalPlayerSide);
+        }
+        
         public static List<MiddleTile> Ext_GetOppMiddleTiles(this GameObject card)
         {
             int mySide = LogicalTileOf(card).serverPlayerSide;
@@ -116,7 +124,7 @@ namespace Extensions
                 return false;
             }
 
-            if (tile == null) return false;   // no tile
+            if (tile == null) return false; // no tile
 
             if (tile.logicalCreature == null) // empty tile
             {
@@ -196,7 +204,7 @@ namespace Extensions
 
             return player == p1 ? p2 : p1;
         }
-        
+
         /// <summary>
         /// Overload: Get the opponent of the player that owns this card
         /// </summary>
@@ -213,7 +221,7 @@ namespace Extensions
 
             // get that players opponent
             PlayerStats oppStats = thisCardOwnerStats.Ext_GetOpponentPlayerStats();
-            
+
             //get the card tracker
             return oppStats.GetComponent<PlayerCardTracker>();
         }
@@ -293,7 +301,7 @@ namespace Extensions
 
             return yourBuildings;
         }
-        
+
         public static List<CharmMovement> Ext_GetAllActiveCharmsForThisPlayer(this GameObject card)
         {
             List<CharmMovement> charms = card.Ext_GetOwningCardTracker().Server_GetThisPlayersActiveCharms();
@@ -303,7 +311,7 @@ namespace Extensions
 
             return charms;
         }
-        
+
         public static List<CreatureStats> Ext_GetAllOpponentsActiveCreatures(this GameObject card)
         {
             PlayerCardTracker oppsCardTracker = card.Ext_GetOpponentCardTracker();
@@ -318,10 +326,11 @@ namespace Extensions
 
             return oppsCreatures;
         }
-        
+
         public static List<BuildingMovement> Ext_GetAllOpponentsActiveBuildings(this GameObject card)
         {
-            List<BuildingMovement> oppBuildings = card.Ext_GetOpponentCardTracker().Server_GetThisPlayersActiveBuildings();
+            List<BuildingMovement> oppBuildings =
+                card.Ext_GetOpponentCardTracker().Server_GetThisPlayersActiveBuildings();
 
             /*if (oppBuildings.Count == 0)
                 Debug.LogWarning("Attempted to get all active opp buildings, none found");*/
@@ -334,7 +343,7 @@ namespace Extensions
             PlayerCardTracker oppsCardTracker = card.Ext_GetOpponentCardTracker();
 
             List<CharmMovement> oppCharms = oppsCardTracker.Server_GetThisPlayersActiveCharms();
-            
+
             return oppCharms;
         }
 
@@ -343,13 +352,13 @@ namespace Extensions
             List<CardStats> final = new List<CardStats>();
 
             PlayerCardTracker thisCardTracker = card.Ext_GetOwningCardTracker();
-            
+
             final.AddRange(thisCardTracker.Server_GetThisPlayerAllActiveFieldCards() as List<CardStats>);
 
             PlayerCardTracker oppCardTracker = card.Ext_GetOpponentCardTracker();
-            
+
             final.AddRange(oppCardTracker.Server_GetThisPlayerAllActiveFieldCards());
-            
+
             return final;
         }
 
@@ -380,7 +389,7 @@ namespace Extensions
 
             return creatureOnTile.GetComponent<CreatureStats>();
         }
-        
+
         public static BuildingMovement Ext_GetBuilding_FromSpellCastEventData(this AbilityEventData data)
         {
             MiddleTile middleTile = data.target.GetComponent<MiddleTile>();
@@ -388,13 +397,14 @@ namespace Extensions
 
             if (building == null)
             {
-                Debug.LogError($"Ext_GetBuilding_FromSpellCastEventData: Attempted to retrieve building from {middleTile.gameObject.name}, no building found");
+                Debug.LogError(
+                    $"Ext_GetBuilding_FromSpellCastEventData: Attempted to retrieve building from {middleTile.gameObject.name}, no building found");
                 return null;
             }
 
             return building.GetComponent<BuildingMovement>();
         }
-        
+
         public static List<CharmMovement> Ext_GetCharms_FromSpellCastEventData(this AbilityEventData data)
         {
             var charms = new List<CharmMovement>();
@@ -414,7 +424,7 @@ namespace Extensions
 
         public static CreatureStats Ext_GetCreatureStats_FromSharedBuildingsTile(this GameObject building)
         {
-            MiddleTile thisTile = LogicalTileOf(building);
+            MiddleTile thisTile = LogicalTileOf(building) as MiddleTile;
 
             if (thisTile != null)
             {
@@ -450,10 +460,10 @@ namespace Extensions
 
             return list.Count == 1 ? list[0] : list[Random.Range(0, list.Count)];
         }
-        
+
         public static List<T> PickRandomItemsFromList<T>(this IReadOnlyList<T> list, int count)
         {
-            var pool = new List<T>(list);          // copy, so the real hand isn't touched
+            var pool = new List<T>(list); // copy, so the real hand isn't touched
             var picked = new List<T>();
             count = Mathf.Min(count, pool.Count);
 
@@ -461,12 +471,12 @@ namespace Extensions
             {
                 int index = Random.Range(0, pool.Count);
                 picked.Add(pool[index]);
-                pool.RemoveAt(index);              // can't be picked again
+                pool.RemoveAt(index); // can't be picked again
             }
 
             return picked;
         }
-        
+
         public static bool IsSoulBasedCard(this GameObject card)
         {
             return card.TryGetComponent<CreatureMovement>(out _) ||

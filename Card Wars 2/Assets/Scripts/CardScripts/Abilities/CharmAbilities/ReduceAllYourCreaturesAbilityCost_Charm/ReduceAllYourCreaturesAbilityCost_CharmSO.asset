@@ -15,4 +15,4 @@ MonoBehaviour:
   abilityDescription: Reduce all your creatures ability cost -{costReduction}
   eventsThatTriggerThisAbility: 08000000
   isExecutableOnPlaced: 1
-  costReduction: 1
+  costReduction: 2
