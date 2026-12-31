@@ -25,7 +25,7 @@ public class TradeDefenseForStrength_OnCreature_Spell : CastAbilitySO
 
         // trade stats
         creatureStats.UpdateCreatureDefense(trade, buff:false, applyMult: false); // lose all defense except 1
-        creatureStats.UpdateCreatureStrength(trade, buff:true, applyMult: true); // give str all the def
+        creatureStats.UpdateCreatureStrength(trade, buff:true, applyMult: false); // give str all the def
     }
     
     // only castable if creature has more than 1 defense to trade

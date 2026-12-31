@@ -14337,6 +14337,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8528d6de0d2627943b6d55477b21783c, type: 2}
   - {fileID: 11400000, guid: 228915c4fac40ce468a32f92b2c8e651, type: 2}
   - {fileID: 11400000, guid: 4eac58638f5adfb42abd55c4a3de5968, type: 2}
+  - {fileID: 11400000, guid: 560d811727093c140bfd7c54f1352f5f, type: 2}
+  - {fileID: 11400000, guid: 8559f16a97f893f4384ab9f7e1ac05cf, type: 2}
+  - {fileID: 11400000, guid: 6364cddf0188faa478a6b4aed944a4c8, type: 2}
   masterDeckList: []
   rarityWeights:
   - rarity: 0
