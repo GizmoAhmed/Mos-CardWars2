@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityDescription: Each turn, If this player has < {moneyThreshold} shards, increase
     drain +{drainAmount}
-  eventsThatTriggerThisAbility: 01000000
+  eventsThatTriggerThisAbility: 00000000
   isExecutableOnPlaced: 0
   moneyThreshold: 3
-  drainAmount: 1
+  drainAmount: 2

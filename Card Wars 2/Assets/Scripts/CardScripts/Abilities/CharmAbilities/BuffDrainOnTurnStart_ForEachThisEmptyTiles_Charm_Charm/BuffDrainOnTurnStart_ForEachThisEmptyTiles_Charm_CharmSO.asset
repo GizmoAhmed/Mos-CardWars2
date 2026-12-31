@@ -16,4 +16,4 @@ MonoBehaviour:
     have with no creature
   eventsThatTriggerThisAbility: 00000000
   isExecutableOnPlaced: 0
-  drainPerEmptyTile: 2
+  drainPerEmptyTile: 1
