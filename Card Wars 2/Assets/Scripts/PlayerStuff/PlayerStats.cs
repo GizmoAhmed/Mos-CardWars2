@@ -202,7 +202,7 @@ namespace PlayerStuff
             
             CardStats cardStats = cardToBurn.GetComponent<CardStats>();
 
-            if (!cardStats.canBeBurned)
+            if (!cardStats.CanBeBurned)
             {
                 Debug.LogWarning($"{cardToBurn.name} can't be burned: blocked via spell or rune");
                 return;

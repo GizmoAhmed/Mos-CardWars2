@@ -374,9 +374,10 @@ namespace CardScripts.CardDisplays
             button.colors = cb;
         }
 
-        public void UpdateUI_BurnButtonActivity(bool active)
+        public void UpdateUI_BurnButtonActivity(int active)
         {
-            burnButtonObj.GetComponent<Button>().interactable = active;
+            // 0 means no blockers, allow burn
+            burnButtonObj.GetComponent<Button>().interactable = active == 0; 
         }
         
         public virtual void PopTextAnimate(CardStats.AnimTarget target, bool isBuff = true)

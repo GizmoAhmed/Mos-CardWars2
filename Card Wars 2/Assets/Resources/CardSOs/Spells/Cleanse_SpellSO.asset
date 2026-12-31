@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
-  m_Name: RemoveRunes_SpellSO
+  m_Name: Cleanse_SpellSO
   m_EditorClassIdentifier: 
-  cardName: REMOVE RUNES
-  mainImage: {fileID: 21300000, guid: d2733b903522e0548b160c7f80a10248, type: 3}
+  cardName: CLEANSE
+  mainImage: {fileID: 21300000, guid: c60297fee418dfd4dab21c5bf7606927, type: 3}
   soul: -1
   burnCost: 2
   burnReturn: 3
   ability: {fileID: 11400000, guid: 3a006514100222d4ab916b235fe6b2e5, type: 2}
   cardRarity: 0
-  uses: 2
+  uses: 1

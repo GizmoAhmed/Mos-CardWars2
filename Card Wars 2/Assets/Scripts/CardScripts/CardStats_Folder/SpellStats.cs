@@ -73,15 +73,15 @@ namespace CardScripts.CardStats_Folder
                 uses = Math.Max(0, uses); // keep above
             }
 
-            if (uses == 0) // spent up
+            if (uses == 0)  // spent up
             {
                 // turn off burn
-                canBeBurned = false;
+                cardBurnBlockers += 1;
             }
-            else
+            else            // still uses left
             {
                 // turn on burn
-                canBeBurned = true;
+                // cardBurnBlockers -= 1;
             }
             
             RpcPopTextAnimate(AnimTarget.Uses, true); // pop soul text 

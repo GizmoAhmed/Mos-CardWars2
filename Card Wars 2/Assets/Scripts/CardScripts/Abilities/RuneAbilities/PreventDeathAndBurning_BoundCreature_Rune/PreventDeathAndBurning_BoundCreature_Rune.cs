@@ -18,7 +18,7 @@ namespace CardScripts.Abilities.RuneAbilities.PreventDeathAndBurning_BoundCreatu
 
             // can't be killed and can't be burned
             creatureStats.immortal = true;
-            creatureStats.canBeBurned = false;
+            creatureStats.cardBurnBlockers += 1;
             
             AnimateAbilityExecute(creatureStats.gameObject);
         }
@@ -42,7 +42,7 @@ namespace CardScripts.Abilities.RuneAbilities.PreventDeathAndBurning_BoundCreatu
             }
             
             // goes back to being killable and burnable
-            boundCreatureStats.canBeBurned = true;
+            boundCreatureStats.cardBurnBlockers -= 1;
             boundCreatureStats.immortal = false;
 
             // check if dead, if sloth is removed and defense is negative, the creature should just die

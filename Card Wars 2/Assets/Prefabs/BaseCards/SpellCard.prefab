@@ -1461,7 +1461,7 @@ MonoBehaviour:
   soulUse: -1
   burnCost: -1
   burnInHandReturn: 0
-  canBeBurned: 1
+  cardBurnBlockers: 0
   canBeHandSold: 1
   cardBonusLuck: -1
   uses: -1

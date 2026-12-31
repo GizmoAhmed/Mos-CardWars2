@@ -34,10 +34,12 @@ namespace CardScripts.CardStats_Folder
 
         [SyncVar(hook = nameof(Hook_UpdateUIBurnReturn))]
         public int burnInHandReturn;
-
+        
+        public bool CanBeBurned => cardBurnBlockers == 0; // 0 = true, counts blockers
+        
         [SyncVar(hook = nameof(Hook_ToggleBurnability))]
-        public bool canBeBurned = true;
-
+        public int cardBurnBlockers = 0;
+        
         [SyncVar]
         public bool canBeHandSold = true;
 
@@ -313,7 +315,7 @@ namespace CardScripts.CardStats_Folder
             Display.UpdateUI_BurnReturn(newReturn);
         }
 
-        public void Hook_ToggleBurnability(bool oldValue, bool newValue)
+        public void Hook_ToggleBurnability(int oldValue, int newValue)
         {
             Display.UpdateUI_BurnButtonActivity(newValue);
         }
