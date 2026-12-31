@@ -53,10 +53,14 @@ namespace GameManagement
         // minimum amount of creatures in an offer
         public int MinCreaturesForOffer(int offered)
             => Mathf.CeilToInt(offered * offerCreaturePercent / 100f);
-        
+
         /// <summary>How many of the offered cards will be creatures.</summary>
         public int CreaturesForOffer(int offered)
-            => Mathf.RoundToInt(offered * offerCreaturePercent / 100f);
+        {
+            // todo dynamic to how many creatures a player has
+            return Mathf.RoundToInt(offered * offerCreaturePercent / 100f);
+        }
+        
         
         [Header("Health & Drain")]
         public int health = 30;

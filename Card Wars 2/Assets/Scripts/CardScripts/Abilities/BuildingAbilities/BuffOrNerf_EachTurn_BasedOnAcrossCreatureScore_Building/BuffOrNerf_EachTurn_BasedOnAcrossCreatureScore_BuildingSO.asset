@@ -16,4 +16,4 @@ MonoBehaviour:
     creature has a higher score, and weaken - {strengthen} if of a lower score
   eventsThatTriggerThisAbility: 01000000
   isExecutableOnPlaced: 0
-  strengthen: 3
+  strengthen: 6

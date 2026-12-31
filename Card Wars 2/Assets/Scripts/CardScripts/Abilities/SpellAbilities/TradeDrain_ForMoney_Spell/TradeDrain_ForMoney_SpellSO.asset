@@ -15,5 +15,5 @@ MonoBehaviour:
   abilityDescription: Lose {drainLoss} drain, earn {shardGain} shards
   castRequirementType: 0
   castSide: 0
-  drainLoss: 5
-  shardGain: 5
+  drainLoss: 8
+  shardGain: 12
