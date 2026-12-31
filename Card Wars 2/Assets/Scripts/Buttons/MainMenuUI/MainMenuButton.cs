@@ -7,6 +7,7 @@ namespace Buttons.MainMenuUI
     public class MainMenuButton : MonoBehaviour
     {
         public GameObject join;
+        public GameObject cardsBoard;
         
         private Room room;
         private LanDiscovery lan;
@@ -30,7 +31,18 @@ namespace Buttons.MainMenuUI
             join.SetActive(true);
         }
 
-        public void OnClick_CloseJoinBoard()
+        public void OnClick_OpenCardsBoard()
+        {
+            if (cardsBoard == null)
+            {
+                Debug.LogError("Missing Cards Board - Set in Inspector");
+                return;
+            }
+            
+            cardsBoard.SetActive(true);
+        }
+
+        public void OnClick_CloseThisBoard()
         {
             transform.parent.gameObject.SetActive(false);
         }

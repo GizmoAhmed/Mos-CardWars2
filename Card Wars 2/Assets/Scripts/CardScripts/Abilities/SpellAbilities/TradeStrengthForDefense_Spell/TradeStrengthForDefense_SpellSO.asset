@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b997ff2c92c0374a912a87c32d4eaac, type: 3}
   m_Name: TradeStrengthForDefense_SpellSO
   m_EditorClassIdentifier: 
-  abilityDescription: 
+  abilityDescription: Trade all creature strength for defense
   castRequirementType: 0
   castSide: 0

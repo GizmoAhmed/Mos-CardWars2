@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0641979441064c6594eb6bd6999b0967, type: 3}
   m_Name: Sedate_SpellSO
   m_EditorClassIdentifier: 
-  cardName: Opiate
+  cardName: SEDATE
   mainImage: {fileID: 21300000, guid: 42c37039a5aaefa40a0452a1ae410666, type: 3}
   soul: -1
   burnCost: 2
